@@ -1,0 +1,118 @@
+.offers-page {
+  min-height: 100vh;
+  background: var(--pds-bg-primary);
+  color: var(--pds-text-primary);
+}
+
+.offers-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-md);
+  max-width: 390px;
+  margin: 0 auto;
+  padding: var(--pds-space-lg);
+}
+
+.offers-feed__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pds-space-md);
+}
+
+.offers-feed__earned {
+  color: var(--pds-text-tertiary);
+}
+
+/* The search spans the column instead of the field's default max width. */
+.offers-feed__search {
+  max-width: none;
+}
+
+/* Hide the browser's own clear button; the PDS end icon sits there. */
+.offers-feed__search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.offers-feed__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-md);
+}
+
+.offers-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offers-feed__empty {
+  color: var(--pds-text-tertiary);
+}
+
+/* Offer card */
+.offer-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-md);
+}
+
+.offer-card__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.offer-card__retailer {
+  color: var(--pds-text-tertiary);
+}
+
+.offer-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pds-space-sm);
+}
+
+.offer-card__cta {
+  width: 100%;
+}
+
+.offer-card__cta[aria-disabled='true'] {
+  cursor: default;
+}
+
+.offer-card__confirmation {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-sm);
+  color: var(--pds-status-success);
+}
+
+.offer-card__confirmation:empty {
+  display: none;
+}
+
+.offer-card__confirmation svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+/* Dev-only theme switch */
+.theme-toggle {
+  position: fixed;
+  right: var(--pds-space-md);
+  bottom: var(--pds-space-md);
+  border-radius: var(--pds-radius-full);
+  background: var(--pds-bg-primary);
+  box-shadow:
+    var(--pds-shadow-sm-x)
+    var(--pds-shadow-sm-y)
+    var(--pds-shadow-sm-blur)
+    var(--pds-shadow-sm-spread)
+    var(--pds-shadow-color);
+}

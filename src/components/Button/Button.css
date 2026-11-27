@@ -1,0 +1,77 @@
+.pds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pds-button-gap);
+  min-height: var(--pds-size-target-min);
+  padding: var(--pds-button-padding-y) var(--pds-button-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--pds-button-radius);
+  font: var(--type-body-md-bold);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pds-button__icon {
+  display: inline-flex;
+}
+
+.pds-button__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pds-button:focus-visible {
+  outline: 2px solid var(--pds-state-focus);
+  outline-offset: 2px;
+}
+
+/* Solid */
+.pds-button--solid {
+  background: var(--pds-role-primary);
+  color: var(--pds-role-on-primary);
+}
+.pds-button--solid:hover:not(:disabled) { background: var(--pds-state-primary-solid-hover); }
+.pds-button--solid:active:not(:disabled) { background: var(--pds-state-primary-solid-pressed); }
+
+/* Outline */
+.pds-button--outline {
+  background: var(--pds-utility-transparent);
+  border-color: var(--pds-role-primary);
+  color: var(--pds-role-primary);
+}
+.pds-button--outline:hover:not(:disabled) { background: var(--pds-state-primary-hover); }
+.pds-button--outline:active:not(:disabled) { background: var(--pds-state-primary-pressed); }
+
+/* Ghost */
+.pds-button--ghost {
+  background: var(--pds-utility-transparent);
+  color: var(--pds-role-primary);
+}
+.pds-button--ghost:hover:not(:disabled) { background: var(--pds-state-primary-hover); }
+.pds-button--ghost:active:not(:disabled) { background: var(--pds-state-primary-pressed); }
+
+/* Destructive solid */
+.pds-button--destructive-solid {
+  background: var(--pds-status-error);
+  color: var(--pds-status-on-error);
+}
+.pds-button--destructive-solid:hover:not(:disabled) { background: var(--pds-state-error-solid-hover); }
+.pds-button--destructive-solid:active:not(:disabled) { background: var(--pds-state-error-solid-pressed); }
+
+/* Destructive outline */
+.pds-button--destructive-outline {
+  background: var(--pds-utility-transparent);
+  border-color: var(--pds-status-error);
+  color: var(--pds-status-error);
+}
+.pds-button--destructive-outline:hover:not(:disabled) { background: var(--pds-state-error-hover); }
+.pds-button--destructive-outline:active:not(:disabled) { background: var(--pds-state-error-pressed); }
+
+/* Disabled (all variants) */
+.pds-button:disabled {
+  background: var(--pds-state-disabled-container);
+  border-color: transparent;
+  color: var(--pds-state-disabled-content);
+  cursor: not-allowed;
+}

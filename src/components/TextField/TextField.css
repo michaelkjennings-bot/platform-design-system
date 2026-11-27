@@ -1,0 +1,97 @@
+.pds-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-field-label-gap);
+  width: 100%;
+  max-width: var(--pds-field-width);
+}
+
+.pds-text-field__label {
+  display: flex;
+  align-items: center;
+  min-height: var(--pds-field-label-min-height);
+  font: var(--type-body-sm);
+  color: var(--pds-text-primary);
+}
+
+.pds-text-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pds-text-field__input {
+  width: 100%;
+  min-height: var(--pds-size-target-min);
+  padding: var(--pds-field-padding-y) var(--pds-field-padding-x);
+  border: 1px solid var(--pds-field-border);
+  border-radius: var(--pds-field-radius);
+  background: var(--pds-field-bg);
+  color: var(--pds-field-text);
+  font: var(--type-body-md);
+  transition: border-color 120ms ease;
+}
+
+.pds-text-field__input::placeholder {
+  color: var(--pds-text-tertiary);
+}
+
+/* Leave room for the end icon: padding + icon (20px) + gap. */
+.pds-text-field__control:has(.pds-text-field__end-icon) .pds-text-field__input {
+  padding-right: calc(var(--pds-field-padding-x) + 20px + var(--pds-field-gap));
+}
+
+.pds-text-field__end-icon {
+  position: absolute;
+  right: var(--pds-field-padding-x);
+  display: inline-flex;
+  color: var(--pds-icon-tertiary);
+  pointer-events: none;
+}
+
+.pds-text-field__end-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pds-text-field__input:focus {
+  outline: none;
+}
+
+.pds-text-field__input:focus-visible {
+  border-color: var(--pds-role-primary);
+  outline: 2px solid var(--pds-state-focus);
+  outline-offset: 2px;
+}
+
+.pds-text-field__message {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-field-message-gap);
+  min-height: var(--pds-field-message-min-height);
+  font: var(--type-body-sm);
+  color: var(--pds-text-tertiary);
+}
+
+.pds-text-field__message-icon {
+  flex-shrink: 0;
+  width: var(--pds-field-message-icon-size);
+  height: var(--pds-field-message-icon-size);
+}
+
+/* Error */
+.pds-text-field--error .pds-text-field__input,
+.pds-text-field--error .pds-text-field__input:focus-visible {
+  border-color: var(--pds-status-error);
+}
+.pds-text-field--error .pds-text-field__message {
+  color: var(--pds-status-error);
+}
+
+/* Disabled */
+.pds-text-field--disabled {
+  opacity: var(--pds-opacity-disabled);
+}
+.pds-text-field--disabled .pds-text-field__input {
+  cursor: not-allowed;
+}

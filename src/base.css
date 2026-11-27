@@ -1,6 +1,49 @@
+/* Global base styles and the PDS type scale.
+   Typography is not in tokens/pds.tokens.json yet, so the Figma text styles
+   (all Lato) live here as CSS custom properties plus utility classes. */
+:root {
+  --type-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Figma text style: body-sm (14/22 regular) */
+  --type-body-sm: 400 14px/22px var(--type-family);
+  /* Figma text style: body-md (16/24 regular) */
+  --type-body-md: 400 16px/24px var(--type-family);
+  /* Figma text style: body-md-bold (16/24 700) */
+  --type-body-md-bold: 700 16px/24px var(--type-family);
+  /* Figma text style: body-lg-bold (20/28 700) */
+  --type-body-lg-bold: 700 20px/28px var(--type-family);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: 'Lato', system-ui, sans-serif;
+  font: var(--type-body-md);
   background: var(--pds-bg-primary);
   color: var(--pds-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.type-body-sm { font: var(--type-body-sm); }
+.type-body-md { font: var(--type-body-md); }
+.type-body-md-bold { font: var(--type-body-md-bold); }
+.type-body-lg-bold { font: var(--type-body-lg-bold); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,0 +1,42 @@
+{
+  "$description": "Figma -> React map for Platform Design System. Stands in for Figma Code Connect, which needs an Organization/Enterprise plan. Claude Code reads this (via CLAUDE.md) when turning a Figma design into code.",
+  "figma": {
+    "componentLibrary": "https://www.figma.com/design/noDFPlJBoqCCfuxMDBiH04",
+    "tokens": "https://www.figma.com/design/EEFDChQ2Ds1uovYr5HzYNn"
+  },
+  "import": "import { Button, IconButton, TextField, Tag, Container, Tabs, Avatar } from './components';",
+  "components": {
+    "PDS Button":      { "node": "3001:26663", "react": "Button",
+      "props": { "Variant": { "prop": "variant", "values": { "Solid": "solid", "Outline": "outline", "Ghost": "ghost", "Destructive Solid": "destructive-solid", "Destructive Outline": "destructive-outline" } },
+                 "Is Disabled": { "prop": "disabled", "values": { "True": true, "False": false } },
+                 "Icon Position": { "note": "Start -> startIcon, End -> endIcon, None -> neither" },
+                 "Label": { "prop": "children" }, "Start Icon": { "prop": "startIcon" }, "End Icon": { "prop": "endIcon" },
+                 "State": { "note": "Hover/Pressed/Focus are CSS states, not props" } } },
+    "PDS Icon Button": { "node": "3001:29162", "react": "IconButton",
+      "props": { "Variant": { "prop": "variant", "values": { "Ghost": "ghost", "Outline": "outline" } },
+                 "Shape": { "prop": "shape", "values": { "Square": "square", "Round": "round" } },
+                 "Swap Icon": { "prop": "icon" }, "State=Disabled": { "prop": "disabled" },
+                 "a11y": { "note": "always pass label (aria-label)" } } },
+    "PDS Text Field":  { "node": "3001:33835", "react": "TextField",
+      "props": { "Has Error": { "prop": "error", "note": "pass the error message string" }, "Is Disabled": { "prop": "disabled" },
+                 "Has End Icon + End Icon": { "prop": "endIcon" }, "Has Helper": { "prop": "helper" },
+                 "Label text": { "prop": "label" }, "Value text": { "prop": "placeholder or value" } } },
+    "PDS Tag":         { "node": "3001:33466", "react": "Tag",
+      "props": { "Variant": { "prop": "variant", "values": { "Neutral": "neutral", "Positive": "positive", "Negative": "negative", "Warning": "warning", "Informative": "informative", "Accent": "accent" } },
+                 "Label": { "prop": "children" }, "Swap Start Icon": { "prop": "startIcon" }, "Swap End Icon": { "prop": "endIcon" } } },
+    "PDS Container":   { "node": "3001:28600", "react": "Container",
+      "props": { "Padding": { "prop": "padding", "values": { "None": "none", "Medium": "medium", "Large": "large" } },
+                 "Shadow": { "prop": "shadow", "values": { "True": true, "False": false } },
+                 "Swap Slot": { "prop": "children" } } },
+    "PDS Tab Group":   { "node": "3001:33054", "react": "Tabs",
+      "props": { "Variant": { "prop": "variant", "values": { "Bold": "bold", "Neutral": "neutral", "Subtle": "subtle" } },
+                 "Tabs Fill": { "prop": "fill" }, "nested PDS Tab labels": { "prop": "tabs[].label" }, "Is Selected": { "prop": "value" } } },
+    "PDS Avatar":      { "node": "3001:26163", "react": "Avatar",
+      "props": { "Size": { "prop": "size", "values": { "SM": "sm", "MD": "md", "LG": "lg", "XL": "xl", "XXL": "xxl" } },
+                 "Display": { "note": "Initials -> initials, Image -> src, Icon -> icon, Anonymous -> no props" },
+                 "Initials": { "prop": "initials" } } },
+    "Offer/Card Body": { "node": "3017:23845", "react": "OfferCard (in src/screens/OffersFeed.jsx)", "note": "Composition: Container > Avatar + text + IconButton, Tags, Button" }
+  },
+  "icons": { "source": "Figma 'Icons' page, Icon/<name>", "react": "lucide-react", "rule": "Icon/<kebab-name> -> <PascalName /> from 'lucide-react' (e.g. Icon/chevron-down -> ChevronDown)" },
+  "tokens": { "rule": "Figma variable a/b/c -> CSS var(--pds-a-b-c). Never hard-code a value a token covers.", "source": "tokens/pds.tokens.json -> npm run tokens -> src/tokens.css" }
+}

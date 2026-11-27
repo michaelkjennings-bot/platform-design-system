@@ -1,0 +1,43 @@
+.pds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pds-tag-gap);
+  padding: var(--pds-tag-padding-y) var(--pds-tag-padding-x);
+  border-radius: var(--pds-tag-radius);
+  font: var(--type-body-sm);
+  white-space: nowrap;
+}
+
+.pds-tag__icon {
+  display: inline-flex;
+}
+
+.pds-tag__icon svg {
+  width: var(--pds-tag-icon-size);
+  height: var(--pds-tag-icon-size);
+}
+
+.pds-tag--neutral {
+  background: var(--pds-role-neutral-container);
+  color: var(--pds-role-on-neutral-container);
+}
+.pds-tag--positive {
+  background: var(--pds-status-success-container);
+  color: var(--pds-status-on-success-container);
+}
+.pds-tag--negative {
+  background: var(--pds-status-error-container);
+  color: var(--pds-status-on-error-container);
+}
+.pds-tag--warning {
+  background: var(--pds-status-warning-container);
+  color: var(--pds-status-on-warning-container);
+}
+.pds-tag--informative {
+  background: var(--pds-status-info-container);
+  color: var(--pds-status-on-info-container);
+}
+.pds-tag--accent {
+  background: var(--pds-role-primary-container);
+  color: var(--pds-role-on-primary-container);
+}
