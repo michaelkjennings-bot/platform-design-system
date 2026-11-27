@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  font-family: 'Lato', system-ui, sans-serif;
+  background: var(--pds-bg-primary);
+  color: var(--pds-text-primary);
+}
