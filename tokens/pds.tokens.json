@@ -1,5 +1,5 @@
 {
-  "$description": "Platform Design System tokens. Source of truth for the PDS Tokens Figma file and the CSS in this repo. Aliases use {token/name}. Brand: Harbor (teal), 2026-11-27. Typography, icon/border/avatar sizes, on-color and Tabs Neutral added 2026-12-01.",
+  "$description": "Platform Design System tokens. Source of truth for the PDS Tokens Figma file and the CSS in this repo. Aliases use {token/name}. Brand: Harbor (teal), 2026-11-27. Typography, icon/border/avatar sizes, on-color added 2026-12-01; Tabs modes renamed Bold/Neutral/Subtle.",
   "collections": {
     "Primitives": {
       "modes": [
@@ -1638,20 +1638,18 @@
     },
     "Tabs": {
       "modes": [
-        "Light",
-        "Dark",
-        "Alt",
-        "Neutral"
+        "Bold",
+        "Neutral",
+        "Subtle"
       ],
       "$description": "Mode-driven tab colours. Modes mirror the original Light/Dark/Alt so explicit modes on Tab Group variants carry over.",
       "tokens": {
         "tabs/bg": {
           "type": "color",
           "values": {
-            "Light": "{bg/inverse}",
-            "Dark": "{bg/tertiary}",
-            "Alt": "{utility/transparent}",
-            "Neutral": "{bg/tertiary}"
+            "Bold": "{bg/inverse}",
+            "Neutral": "{bg/tertiary}",
+            "Subtle": "{utility/transparent}"
           },
           "scopes": [
             "FRAME_FILL",
@@ -1661,10 +1659,9 @@
         "tabs/selection": {
           "type": "color",
           "values": {
-            "Light": "#ffffff26",
-            "Dark": "#ffffffcc",
-            "Alt": "{utility/transparent}",
-            "Neutral": "{utility/transparent}"
+            "Bold": "#ffffff26",
+            "Neutral": "#ffffffcc",
+            "Subtle": "{utility/transparent}"
           },
           "scopes": [
             "ALL_FILLS"
@@ -1673,10 +1670,9 @@
         "tabs/label": {
           "type": "color",
           "values": {
-            "Light": "{text/inverse}",
-            "Dark": "{text/primary}",
-            "Alt": "{text/primary}",
-            "Neutral": "{text/primary}"
+            "Bold": "{text/inverse}",
+            "Neutral": "{text/primary}",
+            "Subtle": "{text/primary}"
           },
           "scopes": [
             "TEXT_FILL"
@@ -1685,10 +1681,9 @@
         "tabs/indicator": {
           "type": "color",
           "values": {
-            "Light": "{brand/accent}",
-            "Dark": "{role/primary}",
-            "Alt": "{role/primary}",
-            "Neutral": "{role/primary}"
+            "Bold": "{brand/accent}",
+            "Neutral": "{role/primary}",
+            "Subtle": "{role/primary}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -1698,10 +1693,9 @@
         "tabs/icon": {
           "type": "color",
           "values": {
-            "Light": "{icon/inverse}",
-            "Dark": "{text/primary}",
-            "Alt": "{icon/primary}",
-            "Neutral": "{icon/primary}"
+            "Bold": "{icon/inverse}",
+            "Neutral": "{text/primary}",
+            "Subtle": "{icon/primary}"
           },
           "scopes": [
             "SHAPE_FILL",
@@ -1711,10 +1705,9 @@
         "tabs/interaction": {
           "type": "color",
           "values": {
-            "Light": "#ffffff26",
-            "Dark": "#ffffffcc",
-            "Alt": "{state/primary-hover}",
-            "Neutral": "{state/primary-hover}"
+            "Bold": "#ffffff26",
+            "Neutral": "#ffffffcc",
+            "Subtle": "{state/primary-hover}"
           },
           "scopes": [
             "ALL_FILLS"

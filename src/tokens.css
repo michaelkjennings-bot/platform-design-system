@@ -151,13 +151,6 @@
   --pds-shadow-color: #3b3b3b40;
   --pds-text-on-color: var(--pds-color-white);
   --pds-icon-on-color: var(--pds-color-white);
-  /* Tabs · Light */
-  --pds-tabs-bg: var(--pds-bg-inverse);
-  --pds-tabs-selection: #ffffff26;
-  --pds-tabs-label: var(--pds-text-inverse);
-  --pds-tabs-indicator: var(--pds-brand-accent);
-  --pds-tabs-icon: var(--pds-icon-inverse);
-  --pds-tabs-interaction: #ffffff26;
 }
 
 [data-theme="dark"] {
@@ -222,13 +215,6 @@
   --pds-shadow-color: #c5c5c540;
   --pds-text-on-color: var(--pds-color-white);
   --pds-icon-on-color: var(--pds-color-white);
-  /* Tabs · Dark */
-  --pds-tabs-bg: var(--pds-bg-tertiary);
-  --pds-tabs-selection: #ffffffcc;
-  --pds-tabs-label: var(--pds-text-primary);
-  --pds-tabs-indicator: var(--pds-role-primary);
-  --pds-tabs-icon: var(--pds-text-primary);
-  --pds-tabs-interaction: #ffffffcc;
 }
 
 :root, [data-theme] {
@@ -284,21 +270,28 @@
   --pds-avatar-xxl-size: 80px;
   --pds-avatar-xxl-font-size: 28px;
   --pds-avatar-xxl-icon-size: 40px;
-}
-
-[data-tabs-mode="alt"] {
-  /* Tabs · Alt */
-  --pds-tabs-bg: var(--pds-utility-transparent);
-  --pds-tabs-selection: var(--pds-utility-transparent);
-  --pds-tabs-label: var(--pds-text-primary);
-  --pds-tabs-indicator: var(--pds-role-primary);
-  --pds-tabs-icon: var(--pds-icon-primary);
-  --pds-tabs-interaction: var(--pds-state-primary-hover);
+  /* Tabs · Bold */
+  --pds-tabs-bg: var(--pds-bg-inverse);
+  --pds-tabs-selection: #ffffff26;
+  --pds-tabs-label: var(--pds-text-inverse);
+  --pds-tabs-indicator: var(--pds-brand-accent);
+  --pds-tabs-icon: var(--pds-icon-inverse);
+  --pds-tabs-interaction: #ffffff26;
 }
 
 [data-tabs-mode="neutral"] {
   /* Tabs · Neutral */
   --pds-tabs-bg: var(--pds-bg-tertiary);
+  --pds-tabs-selection: #ffffffcc;
+  --pds-tabs-label: var(--pds-text-primary);
+  --pds-tabs-indicator: var(--pds-role-primary);
+  --pds-tabs-icon: var(--pds-text-primary);
+  --pds-tabs-interaction: #ffffffcc;
+}
+
+[data-tabs-mode="subtle"] {
+  /* Tabs · Subtle */
+  --pds-tabs-bg: var(--pds-utility-transparent);
   --pds-tabs-selection: var(--pds-utility-transparent);
   --pds-tabs-label: var(--pds-text-primary);
   --pds-tabs-indicator: var(--pds-role-primary);

@@ -50,7 +50,7 @@ export function Tabs({
     <div
       role="tablist"
       aria-label={label}
-      data-tabs-mode={variant === 'subtle' ? 'alt' : variant === 'neutral' ? 'neutral' : undefined}
+      data-tabs-mode={variant === 'bold' ? undefined : variant}
       className={`pds-tabs pds-tabs--${variant}${fill ? ' pds-tabs--fill' : ''} ${className}`.trim()}
       onKeyDown={onKeyDown}
       {...rest}

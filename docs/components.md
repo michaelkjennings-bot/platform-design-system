@@ -63,7 +63,7 @@ All components also pass any extra props (`aria-*`, `onClick`, `className`, …)
 ### PDS Tab Group / PDS Tab → `Tabs`
 | Figma property | Figma values | React prop |
 | --- | --- | --- |
-| Variant | Bold / Neutral / Subtle | `variant="bold" \| "neutral" \| "subtle"` (default `bold`). `subtle` sets `data-tabs-mode="alt"` (the Tabs collection's Alt mode). |
+| Variant | Bold / Neutral / Subtle | `variant="bold" \| "neutral" \| "subtle"` (default `bold`). `neutral` and `subtle` set `data-tabs-mode` to the matching Tabs collection mode; `bold` is the default. |
 | Fill | boolean | `fill` |
 | PDS Tab instances | one per tab | `tabs={[{ id, label, icon? }]}` |
 | PDS Tab › Selected | boolean | derived: `value === tab.id` (sets `aria-selected`) |
@@ -80,5 +80,5 @@ All components also pass any extra props (`aria-*`, `onClick`, `className`, …)
 
 ## Theming
 - Dark mode: `data-theme="dark"` on any ancestor.
-- Tabs Alt mode: `data-tabs-mode="alt"` (set for you by `variant="subtle"`).
+- Tabs modes (Bold / Neutral / Subtle): `data-tabs-mode="neutral"` or `"subtle"`, set for you by `variant`. These are styles, not themes.
 - Type styles (body-sm, body-md, body-md-bold, body-lg-bold) live in `src/base.css` as `--type-*` variables and `.type-*` classes, because typography is not in `tokens/pds.tokens.json` yet.

@@ -21,18 +21,21 @@ function value(name, raw) {
 // re-declared on every themed element; otherwise var() resolves once at :root and a
 // dark subtree would inherit light values.
 const RAW = ['Primitives', 'Dimension', 'Typography'];
-const selectorFor = (collection, mode) => {
+// Only Color's modes are themes. Other multi-mode collections (e.g. Tabs: Bold /
+// Neutral / Subtle) are styles: the first mode is the default, the rest are opt-in
+// via data-<collection>-mode on the element.
+const THEMED = ['Color'];
+const selectorFor = (collection, mode, modes) => {
   if (RAW.includes(collection)) return ':root';
-  if (mode === 'Value') return ':root, [data-theme]';
-  if (mode === 'Light') return ':root, [data-theme="light"]';
-  if (mode === 'Dark') return '[data-theme="dark"]';
+  if (THEMED.includes(collection)) return mode === 'Dark' ? '[data-theme="dark"]' : ':root, [data-theme="light"]';
+  if (mode === modes[0]) return ':root, [data-theme]';
   return `[data-${collection.toLowerCase()}-mode="${mode.toLowerCase()}"]`;
 };
 
 const blocks = new Map();
 for (const [cname, col] of Object.entries(collections)) {
   for (const mode of col.modes) {
-    const sel = selectorFor(cname, mode);
+    const sel = selectorFor(cname, mode, col.modes);
     if (!blocks.has(sel)) blocks.set(sel, []);
     blocks.get(sel).push(`  /* ${cname} · ${mode} */`);
     for (const [name, t] of Object.entries(col.tokens)) {

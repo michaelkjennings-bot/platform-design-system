@@ -75,7 +75,7 @@
   background: var(--pds-tabs-selection);
 }
 
-/* Subtle: data-tabs-mode="alt" swaps the tabs tokens to transparent / text-primary / role-primary. */
+/* Subtle: data-tabs-mode="subtle" swaps the tabs tokens to transparent / text-primary / role-primary. */
 .pds-tabs--subtle {
   box-shadow: inset 0 calc(var(--pds-border-width-default) * -1) 0 var(--pds-border-decorative);
 }
