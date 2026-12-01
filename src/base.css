@@ -1,16 +1,12 @@
 /* Global base styles and the PDS type scale.
-   Typography is not in tokens/pds.tokens.json yet, so the Figma text styles
-   (all Lato) live here as CSS custom properties plus utility classes. */
+   The type shorthands below mirror the Figma text styles and are composed
+   entirely from Typography tokens (tokens/pds.tokens.json). */
 :root {
-  --type-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Figma text style: body-sm (14/22 regular) */
-  --type-body-sm: 400 14px/22px var(--type-family);
-  /* Figma text style: body-md (16/24 regular) */
-  --type-body-md: 400 16px/24px var(--type-family);
-  /* Figma text style: body-md-bold (16/24 700) */
-  --type-body-md-bold: 700 16px/24px var(--type-family);
-  /* Figma text style: body-lg-bold (20/28 700) */
-  --type-body-lg-bold: 700 20px/28px var(--type-family);
+  --type-family: var(--pds-font-family), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --type-body-sm: var(--pds-font-weight-regular) var(--pds-type-body-sm-size)/var(--pds-type-body-sm-line-height) var(--type-family);
+  --type-body-md: var(--pds-font-weight-regular) var(--pds-type-body-md-size)/var(--pds-type-body-md-line-height) var(--type-family);
+  --type-body-md-bold: var(--pds-font-weight-bold) var(--pds-type-body-md-size)/var(--pds-type-body-md-line-height) var(--type-family);
+  --type-body-lg-bold: var(--pds-font-weight-bold) var(--pds-type-body-lg-size)/var(--pds-type-body-lg-line-height) var(--type-family);
 }
 
 *,

@@ -1,5 +1,5 @@
 {
-  "$description": "Platform Design System tokens. Source of truth for the PDS Tokens Figma file and the CSS in this repo. Aliases use {token/name}. Brand: Harbor (teal), 2026-11-27.",
+  "$description": "Platform Design System tokens. Source of truth for the PDS Tokens Figma file and the CSS in this repo. Aliases use {token/name}. Brand: Harbor (teal), 2026-11-27. Typography, icon/border/avatar sizes, on-color and Tabs Neutral added 2026-12-01.",
   "collections": {
     "Primitives": {
       "modes": [
@@ -958,6 +958,20 @@
           "scopes": [
             "EFFECT_COLOR"
           ]
+        },
+        "text/on-color": {
+          "type": "color",
+          "values": {
+            "Light": "{color/white}",
+            "Dark": "{color/white}"
+          }
+        },
+        "icon/on-color": {
+          "type": "color",
+          "values": {
+            "Light": "{color/white}",
+            "Dark": "{color/white}"
+          }
         }
       }
     },
@@ -1120,6 +1134,91 @@
           "scopes": [
             "EFFECT_FLOAT"
           ]
+        },
+        "icon/size/sm": {
+          "type": "number",
+          "values": {
+            "Value": 16
+          }
+        },
+        "icon/size/md": {
+          "type": "number",
+          "values": {
+            "Value": 20
+          }
+        },
+        "border/width/default": {
+          "type": "number",
+          "values": {
+            "Value": 1
+          }
+        },
+        "border/width/focus": {
+          "type": "number",
+          "values": {
+            "Value": 2
+          }
+        }
+      }
+    },
+    "Typography": {
+      "modes": [
+        "Value"
+      ],
+      "tokens": {
+        "font/family": {
+          "type": "string",
+          "values": {
+            "Value": "Lato"
+          }
+        },
+        "font/weight/regular": {
+          "type": "number",
+          "values": {
+            "Value": 400
+          }
+        },
+        "font/weight/bold": {
+          "type": "number",
+          "values": {
+            "Value": 700
+          }
+        },
+        "type/body-sm/size": {
+          "type": "number",
+          "values": {
+            "Value": 14
+          }
+        },
+        "type/body-sm/line-height": {
+          "type": "number",
+          "values": {
+            "Value": 22
+          }
+        },
+        "type/body-md/size": {
+          "type": "number",
+          "values": {
+            "Value": 16
+          }
+        },
+        "type/body-md/line-height": {
+          "type": "number",
+          "values": {
+            "Value": 24
+          }
+        },
+        "type/body-lg/size": {
+          "type": "number",
+          "values": {
+            "Value": 20
+          }
+        },
+        "type/body-lg/line-height": {
+          "type": "number",
+          "values": {
+            "Value": 28
+          }
         }
       }
     },
@@ -1426,6 +1525,114 @@
           "scopes": [
             "GAP"
           ]
+        },
+        "tab/indicator-thickness": {
+          "type": "number",
+          "values": {
+            "Value": 3
+          }
+        },
+        "avatar/bg": {
+          "type": "color",
+          "values": {
+            "Value": "{color/blue/40}"
+          }
+        },
+        "avatar/content": {
+          "type": "color",
+          "values": {
+            "Value": "{text/on-color}"
+          }
+        },
+        "avatar/sm/size": {
+          "type": "number",
+          "values": {
+            "Value": 24
+          }
+        },
+        "avatar/sm/font-size": {
+          "type": "number",
+          "values": {
+            "Value": 10
+          }
+        },
+        "avatar/sm/icon-size": {
+          "type": "number",
+          "values": {
+            "Value": 14
+          }
+        },
+        "avatar/md/size": {
+          "type": "number",
+          "values": {
+            "Value": 32
+          }
+        },
+        "avatar/md/font-size": {
+          "type": "number",
+          "values": {
+            "Value": 12
+          }
+        },
+        "avatar/md/icon-size": {
+          "type": "number",
+          "values": {
+            "Value": 18
+          }
+        },
+        "avatar/lg/size": {
+          "type": "number",
+          "values": {
+            "Value": 40
+          }
+        },
+        "avatar/lg/font-size": {
+          "type": "number",
+          "values": {
+            "Value": 14
+          }
+        },
+        "avatar/lg/icon-size": {
+          "type": "number",
+          "values": {
+            "Value": 20
+          }
+        },
+        "avatar/xl/size": {
+          "type": "number",
+          "values": {
+            "Value": 56
+          }
+        },
+        "avatar/xl/font-size": {
+          "type": "number",
+          "values": {
+            "Value": 20
+          }
+        },
+        "avatar/xl/icon-size": {
+          "type": "number",
+          "values": {
+            "Value": 28
+          }
+        },
+        "avatar/xxl/size": {
+          "type": "number",
+          "values": {
+            "Value": 80
+          }
+        },
+        "avatar/xxl/font-size": {
+          "type": "number",
+          "values": {
+            "Value": 28
+          }
+        },
+        "avatar/xxl/icon-size": {
+          "type": "number",
+          "values": {
+            "Value": 40
+          }
         }
       }
     },
@@ -1433,7 +1640,8 @@
       "modes": [
         "Light",
         "Dark",
-        "Alt"
+        "Alt",
+        "Neutral"
       ],
       "$description": "Mode-driven tab colours. Modes mirror the original Light/Dark/Alt so explicit modes on Tab Group variants carry over.",
       "tokens": {
@@ -1442,7 +1650,8 @@
           "values": {
             "Light": "{bg/inverse}",
             "Dark": "{bg/tertiary}",
-            "Alt": "{utility/transparent}"
+            "Alt": "{utility/transparent}",
+            "Neutral": "{bg/tertiary}"
           },
           "scopes": [
             "FRAME_FILL",
@@ -1454,7 +1663,8 @@
           "values": {
             "Light": "#ffffff26",
             "Dark": "#ffffffcc",
-            "Alt": "{utility/transparent}"
+            "Alt": "{utility/transparent}",
+            "Neutral": "{utility/transparent}"
           },
           "scopes": [
             "ALL_FILLS"
@@ -1465,7 +1675,8 @@
           "values": {
             "Light": "{text/inverse}",
             "Dark": "{text/primary}",
-            "Alt": "{text/primary}"
+            "Alt": "{text/primary}",
+            "Neutral": "{text/primary}"
           },
           "scopes": [
             "TEXT_FILL"
@@ -1476,7 +1687,8 @@
           "values": {
             "Light": "{brand/accent}",
             "Dark": "{role/primary}",
-            "Alt": "{role/primary}"
+            "Alt": "{role/primary}",
+            "Neutral": "{role/primary}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -1488,7 +1700,8 @@
           "values": {
             "Light": "{icon/inverse}",
             "Dark": "{text/primary}",
-            "Alt": "{icon/primary}"
+            "Alt": "{icon/primary}",
+            "Neutral": "{icon/primary}"
           },
           "scopes": [
             "SHAPE_FILL",
@@ -1500,7 +1713,8 @@
           "values": {
             "Light": "#ffffff26",
             "Dark": "#ffffffcc",
-            "Alt": "{state/primary-hover}"
+            "Alt": "{state/primary-hover}",
+            "Neutral": "{state/primary-hover}"
           },
           "scopes": [
             "ALL_FILLS"

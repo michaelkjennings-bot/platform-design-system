@@ -98,8 +98,8 @@
 
 .offer-card__confirmation svg {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: var(--pds-icon-size-sm);
+  height: var(--pds-icon-size-sm);
 }
 
 /* Dev-only theme switch */

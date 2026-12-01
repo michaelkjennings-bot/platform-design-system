@@ -5,7 +5,7 @@
   gap: var(--pds-button-gap);
   min-height: var(--pds-size-target-min);
   padding: var(--pds-button-padding-y) var(--pds-button-padding-x);
-  border: 1px solid transparent;
+  border: var(--pds-border-width-default) solid transparent;
   border-radius: var(--pds-button-radius);
   font: var(--type-body-md-bold);
   cursor: pointer;
@@ -17,13 +17,13 @@
 }
 
 .pds-button__icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--pds-icon-size-md);
+  height: var(--pds-icon-size-md);
 }
 
 .pds-button:focus-visible {
-  outline: 2px solid var(--pds-state-focus);
-  outline-offset: 2px;
+  outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
+  outline-offset: var(--pds-border-width-focus);
 }
 
 /* Solid */

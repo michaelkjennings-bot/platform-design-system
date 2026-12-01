@@ -24,7 +24,7 @@
   width: 100%;
   min-height: var(--pds-size-target-min);
   padding: var(--pds-field-padding-y) var(--pds-field-padding-x);
-  border: 1px solid var(--pds-field-border);
+  border: var(--pds-border-width-default) solid var(--pds-field-border);
   border-radius: var(--pds-field-radius);
   background: var(--pds-field-bg);
   color: var(--pds-field-text);
@@ -36,9 +36,9 @@
   color: var(--pds-text-tertiary);
 }
 
-/* Leave room for the end icon: padding + icon (20px) + gap. */
+/* Leave room for the end icon: padding + icon + gap. */
 .pds-text-field__control:has(.pds-text-field__end-icon) .pds-text-field__input {
-  padding-right: calc(var(--pds-field-padding-x) + 20px + var(--pds-field-gap));
+  padding-right: calc(var(--pds-field-padding-x) + var(--pds-icon-size-md) + var(--pds-field-gap));
 }
 
 .pds-text-field__end-icon {
@@ -50,8 +50,8 @@
 }
 
 .pds-text-field__end-icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--pds-icon-size-md);
+  height: var(--pds-icon-size-md);
 }
 
 .pds-text-field__input:focus {
@@ -60,8 +60,8 @@
 
 .pds-text-field__input:focus-visible {
   border-color: var(--pds-role-primary);
-  outline: 2px solid var(--pds-state-focus);
-  outline-offset: 2px;
+  outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
+  outline-offset: var(--pds-border-width-focus);
 }
 
 .pds-text-field__message {

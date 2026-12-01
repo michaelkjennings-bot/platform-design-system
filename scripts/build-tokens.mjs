@@ -4,11 +4,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const { collections } = JSON.parse(readFileSync(new URL('../tokens/pds.tokens.json', import.meta.url)));
 const cssName = (name) => `--pds-${name.replace(/\//g, '-')}`;
-const unitless = (name) => name.startsWith('opacity/');
+const unitless = (name) => name.startsWith('opacity/') || name.startsWith('font/weight/');
 
 function value(name, raw) {
   if (typeof raw === 'string' && raw.startsWith('{')) return `var(${cssName(raw.slice(1, -1))})`;
-  if (typeof raw === 'number') return unitless(name) ? String(raw / 100) : `${raw}px`;
+  if (typeof raw === 'number') {
+    if (name.startsWith('opacity/')) return String(raw / 100);
+    return unitless(name) ? String(raw) : `${raw}px`;
+  }
+  if (name === 'font/family') return `'${raw}'`;
   return raw;
 }
 
@@ -16,7 +20,7 @@ function value(name, raw) {
 // Raw-value collections only need :root. Collections that alias themed tokens are
 // re-declared on every themed element; otherwise var() resolves once at :root and a
 // dark subtree would inherit light values.
-const RAW = ['Primitives', 'Dimension'];
+const RAW = ['Primitives', 'Dimension', 'Typography'];
 const selectorFor = (collection, mode) => {
   if (RAW.includes(collection)) return ':root';
   if (mode === 'Value') return ':root, [data-theme]';

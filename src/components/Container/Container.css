@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--pds-container-gap);
   background: var(--pds-container-bg);
-  border: 1px solid var(--pds-container-border);
+  border: var(--pds-border-width-default) solid var(--pds-container-border);
   border-radius: var(--pds-container-radius);
 }
 
