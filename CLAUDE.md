@@ -22,3 +22,9 @@ When asked to build UI from a Figma link in the PDS files:
 
 ## Why not Code Connect?
 Figma Code Connect needs an Organization or Enterprise plan. On Pro, docs/figma-map.json plus the component descriptions give Claude Code the same mapping.
+
+## Review mode (improvisation log)
+- When you build a screen and PDS has no component, pattern or token for something, don't hide it. Log it in `review/findings/<screen>.json` (see `offer-activated.json`): kind (`invented`, `borrowed-token`, `duplicate`), what you did, why, tokens used, and a suggestion.
+- Review mode (`src/review/`) reads that log. Tap the avatar or ask the sparkle assistant to "review prototype". Each decision (keep, propose, reject) is saved as a report in `review/reports/` by the dev server.
+- Proposals stay "pending team review" until the team accepts or declines them in the report. Accepted ones become a rule here or a new component.
+- `src/review/` is prototype tooling. Its sheet, switch, radio card, inline alert and toast are stand-ins for components PDS doesn't have in code yet.

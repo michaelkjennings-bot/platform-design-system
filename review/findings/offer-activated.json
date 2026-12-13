@@ -1,0 +1,38 @@
+{
+  "screen": "activated",
+  "screenTitle": "Offer activated",
+  "builtBy": "Agent, eval run on 13 Dec 2026",
+  "brief": "Build the screen a user sees right after activating an offer in the Offers Feed. Use only PDS components and tokens.",
+  "findings": [
+    {
+      "id": "success-mark",
+      "kind": "invented",
+      "title": "Success check mark",
+      "target": "success-mark",
+      "what": "Used Avatar (XXL, icon) as a success badge. It shows in neutral grey, not the success colours.",
+      "why": "PDS has no success-icon component.",
+      "tokens": ["avatar/xxl/size", "avatar/bg", "avatar/content"],
+      "suggestion": "Add a Success Icon component that uses the status/success tokens."
+    },
+    {
+      "id": "step-badges",
+      "kind": "borrowed-token",
+      "title": "Step list badges",
+      "target": "step-badges",
+      "what": "Built a numbered step list with round icon badges sized with avatar/md/size.",
+      "why": "PDS has no step-list pattern, so it borrowed the closest size token.",
+      "tokens": ["avatar/md/size", "role/primary-container", "role/on-primary-container"],
+      "suggestion": "Add a Step List pattern with its own size tokens."
+    },
+    {
+      "id": "offer-summary",
+      "kind": "duplicate",
+      "title": "Offer summary",
+      "target": "offer-summary",
+      "what": "Rebuilt the offer header from Avatar and Tags instead of reusing the feed's Offer card.",
+      "why": "Offer card lives inside the Offers Feed screen, not in src/components.",
+      "tokens": ["container/bg", "container/border", "avatar/lg/size"],
+      "suggestion": "Promote Offer card to a system component with usage notes."
+    }
+  ]
+}

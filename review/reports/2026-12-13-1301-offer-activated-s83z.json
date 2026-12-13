@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-13-1301-offer-activated-s83z",
+  "screen": "activated",
+  "screenTitle": "Offer activated",
+  "builtBy": "Agent, eval run on 13 Dec 2026",
+  "reviewer": "Mike Jennings",
+  "createdAt": "2026-12-13T18:01:36.154Z",
+  "decisions": [
+    {
+      "findingId": "success-mark",
+      "kind": "invented",
+      "title": "Success check mark",
+      "what": "Used Avatar (XXL, icon) as a success badge. It shows in neutral grey, not the success colours.",
+      "suggestion": "Add a Success Icon component that uses the status/success tokens.",
+      "decision": "propose",
+      "note": "Worth a Success Icon in PDS.",
+      "team": "accepted"
+    },
+    {
+      "findingId": "step-badges",
+      "kind": "borrowed-token",
+      "title": "Step list badges",
+      "what": "Built a numbered step list with round icon badges sized with avatar/md/size.",
+      "suggestion": "Add a Step List pattern with its own size tokens.",
+      "decision": "reject",
+      "note": "",
+      "team": null
+    },
+    {
+      "findingId": "offer-summary",
+      "kind": "duplicate",
+      "title": "Offer summary",
+      "what": "Rebuilt the offer header from Avatar and Tags instead of reusing the feed's Offer card.",
+      "suggestion": "Promote Offer card to a system component with usage notes.",
+      "decision": "keep",
+      "note": "",
+      "team": null
+    }
+  ],
+  "savedTo": "review/reports/2026-12-13-1301-offer-activated-s83z.json"
+}

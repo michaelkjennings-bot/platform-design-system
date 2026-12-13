@@ -1,6 +1,7 @@
 import React, { useId, useMemo, useState } from 'react';
-import { Check, CircleCheck, Heart, Moon, Search, Sun } from 'lucide-react';
+import { Check, CircleCheck, Heart, Search } from 'lucide-react';
 import { Avatar, Button, Container, IconButton, Tabs, Tag, TextField, tabId } from '../components';
+import { useReview } from '../review/ReviewContext.jsx';
 import './OffersFeed.css';
 
 const CATEGORIES = [
@@ -70,7 +71,7 @@ function OfferCard({ offer, saved, activated, onToggleSave, onActivate }) {
 }
 
 export default function OffersFeed() {
-  const [theme, setTheme] = useState('light');
+  const review = useReview();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('grocery');
   const [saved, setSaved] = useState(() => new Set());
@@ -94,17 +95,23 @@ export default function OffersFeed() {
       return next;
     });
 
-  const dark = theme === 'dark';
-
   return (
-    <div className="offers-page" data-theme={theme}>
+    <div className="offers-page">
       <main className="offers-feed">
         <header className="offers-feed__header">
           <div>
             <h1 className="type-body-lg-bold">Offers</h1>
             <p className="type-body-sm offers-feed__earned">$12.75 earned this month</p>
           </div>
-          <Avatar size="md" initials="MJ" alt="Your profile" />
+          <button
+            type="button"
+            className="offers-feed__profile"
+            aria-label="Prototype review and settings"
+            aria-haspopup="dialog"
+            onClick={() => review?.openPanel('review')}
+          >
+            <Avatar size="md" initials="MJ" aria-hidden="true" />
+          </button>
         </header>
 
         <TextField
@@ -158,17 +165,6 @@ export default function OffersFeed() {
         </section>
       </main>
 
-      {import.meta.env.DEV && (
-        <div className="theme-toggle">
-          <IconButton
-            variant="outline"
-            shape="round"
-            label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-            icon={dark ? <Sun /> : <Moon />}
-            onClick={() => setTheme(dark ? 'light' : 'dark')}
-          />
-        </div>
-      )}
     </div>
   );
 }
