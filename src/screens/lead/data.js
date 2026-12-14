@@ -43,10 +43,10 @@ export const PROPOSALS = [
     source: 'Offer activated prototype',
     foundBy: 'Agent build, logged gap',
     preview: 'invented-mark',
-    whatAgentDid: 'Drew a 64px success mark on the Offer activated screen. The system has no success icon.',
+    whatAgentDid: 'Drew an 80px success mark on the Offer activated screen. The system has no success icon.',
     reason: 'A confirmation screen needs a clear success state, and nothing in PDS covers it.',
     proposal: 'Add a Success Icon component: Lucide circle-check, 48px, coloured with status/success.',
-    tokens: 'status/success, avatar/xl/size (borrowed)',
+    tokens: 'role/primary, avatar/xxl/size (borrowed)',
     approvals: [
       eng('approved', 'Lucide icon at 48px works. No new asset needed.', '14 Dec, 9:10am'),
       pm('approved', 'Fine for the offers flow. Ship it with the next release.', '14 Dec, 11:42am'),

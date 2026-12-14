@@ -9,9 +9,9 @@
       "kind": "invented",
       "title": "Success check mark",
       "target": "success-mark",
-      "what": "Used Avatar (XXL, icon) as a success badge. It shows in neutral grey, not the success colours.",
+      "what": "Drew a bare check icon at the XXL avatar size (80px) as a success mark. It uses brand teal, not the success colours.",
       "why": "PDS has no success-icon component.",
-      "tokens": ["avatar/xxl/size", "avatar/bg", "avatar/content"],
+      "tokens": ["role/primary", "avatar/xxl/size (borrowed)"],
       "suggestion": "Add a Success Icon component that uses the status/success tokens."
     },
     {

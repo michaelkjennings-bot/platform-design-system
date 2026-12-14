@@ -11,6 +11,42 @@
   max-width: 390px;
   margin: 0 auto;
   padding: var(--pds-space-lg);
+  /* Room at the end so the assistant button never sits on the last action. */
+  padding-bottom: calc(var(--pds-size-target-min) + var(--pds-space-sm) + 2 * var(--pds-space-md));
+}
+
+.activated__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Pull the ghost icon button in so its icon lines up with the content edge. */
+  margin-inline-start: calc(-1 * var(--pds-space-sm));
+}
+
+.activated__profile {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pds-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.activated__profile:focus-visible {
+  outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
+  outline-offset: var(--pds-border-width-focus);
+}
+
+/* Agent-invented success mark: a bare icon at the XXL avatar size. */
+.activated__mark {
+  display: inline-flex;
+  color: var(--pds-role-primary);
+}
+
+.activated__mark svg {
+  width: var(--pds-avatar-xxl-size);
+  height: var(--pds-avatar-xxl-size);
+  stroke-width: 1.5;
 }
 
 .activated__hero {
@@ -101,6 +137,10 @@
 
 .activated-page--embedded {
   min-height: 0;
+}
+
+.activated-page--embedded .activated {
+  padding-bottom: var(--pds-space-lg);
 }
 
 [data-device='desktop'] .activated {

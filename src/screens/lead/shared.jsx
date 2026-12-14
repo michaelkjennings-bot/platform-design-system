@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, CircleCheck } from 'lucide-react';
 import { Avatar, Button, Tag, TextField } from '../../components';
 import { STATUS } from './data.js';
 import { Progress } from './charts.jsx';
@@ -150,7 +150,7 @@ export function ProposalVisual({ proposal }) {
   }
   return (
     <div className="lead-visual">
-      <span className="lead-visual__mark" aria-hidden="true" />
+      <span className="lead-visual__mark" aria-hidden="true"><CircleCheck /></span>
       <span className="type-body-sm lead-muted">Agent-drawn success mark</span>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CircleCheck, ReceiptText, ShoppingBasket } from 'lucide-react';
-import { Avatar, Button, Container, Tag } from '../components';
+import { ChevronLeft, CircleCheck, ReceiptText, ShoppingBasket } from 'lucide-react';
+import { Avatar, Button, Container, IconButton, Tag } from '../components';
+import { useReview } from '../review/ReviewContext.jsx';
 import './OfferActivated.css';
 
 // The offer just activated in the Offers Feed.
@@ -28,12 +29,31 @@ const TIPS = [
 // `embedded` renders the screen inside the review walkthrough preview.
 export default function OfferActivated({ embedded = false }) {
   const [showTips, setShowTips] = useState(false);
+  const review = useReview();
+  // Inside the walkthrough preview the chrome is shown but does nothing.
+  const goBack = () => { if (!embedded) window.location.search = ''; };
+  const openPanel = () => { if (!embedded) review?.openPanel('review'); };
 
   return (
     <div className={`activated-page${embedded ? ' activated-page--embedded' : ''}`}>
       <main className="activated">
+        <nav className="activated__bar" aria-label="Offer">
+          <IconButton icon={<ChevronLeft />} label="Back to offers" onClick={goBack} />
+          <button
+            type="button"
+            className="activated__profile"
+            aria-label="Prototype review and settings"
+            aria-haspopup="dialog"
+            onClick={openPanel}
+          >
+            <Avatar size="md" initials="MJ" aria-hidden="true" />
+          </button>
+        </nav>
+
         <header className="activated__hero">
-          <Avatar size="xxl" icon={<CircleCheck />} alt="" data-review-target="success-mark" />
+          <span className="activated__mark" aria-hidden="true" data-review-target="success-mark">
+            <CircleCheck />
+          </span>
           <h1 className="type-body-lg-bold">Offer activated</h1>
           <p className="type-body-md activated__lead">
             You&rsquo;re set. Buy the item, then scan your receipt to get paid.
@@ -78,23 +98,20 @@ export default function OfferActivated({ embedded = false }) {
         </Container>
 
         <div className="activated__actions">
-          <Button variant="solid" className="activated__action" onClick={() => { window.location.search = ''; }}>
-            Back to offers
-          </Button>
           <Button
-            variant="outline"
+            variant="solid"
             className="activated__action"
             aria-expanded={showTips}
             aria-controls="receipt-tips"
             onClick={() => setShowTips((v) => !v)}
           >
-            {showTips ? 'Hide receipt-scanning tips' : 'View receipt-scanning tips'}
+            Scan and pay
           </Button>
         </div>
 
         {showTips && (
           <Container as="section" id="receipt-tips" padding="medium" aria-labelledby="tips-title">
-            <h2 id="tips-title" className="type-body-md-bold">Receipt-scanning tips</h2>
+            <h2 id="tips-title" className="type-body-md-bold">Before you scan</h2>
             <ul className="activated__tips type-body-sm">
               {TIPS.map((tip) => <li key={tip}>{tip}</li>)}
             </ul>
