@@ -101,7 +101,7 @@ export default function Overview(props) {
       <div className="lead-page__head">
         <div>
           <h1 className="lead-title">Good morning, {LEAD.name.split(' ')[0]}</h1>
-          <p className="lead-muted">How the system is doing across product teams this quarter. <Tag variant="warning">Sample data</Tag></p>
+          <p className="lead-muted">How the system is doing across product teams this quarter.</p>
         </div>
         <div className="lead-filters">
           <SelectField label="Time period" value={period} onChange={setPeriod} options={PERIODS} />

@@ -67,7 +67,6 @@ export default function ProposalDetail({ proposal, decide, go }) {
             <h1 className="lead-title">{proposal.title}</h1>
             <Tag variant="neutral">{proposal.type}</Tag>
             <StatusTag status={proposal.status} />
-            <Tag variant="warning">Sample data</Tag>
           </div>
           {proposal.source.includes('Offer activated') && (
             <button type="button" className="lead-link lead-link--button" onClick={openInPrototype}>Open in prototype</button>
