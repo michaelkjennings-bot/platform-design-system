@@ -18,6 +18,24 @@
 
 .topnav__bar { padding-block: var(--pds-space-md); }
 
+/* Brand bar: logo and wordmark in white on the dark brand colour, in both themes. */
+.topnav {
+  --topnav-on-bar: var(--pds-color-white);
+}
+
+.topnav__brandbar {
+  background: var(--pds-brand-primary);
+  color: var(--topnav-on-bar);
+}
+
+.topnav__brandbar .pds-icon-button {
+  color: var(--topnav-on-bar);
+}
+
+.topnav__brandbar .pds-icon-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--topnav-on-bar) 14%, transparent);
+}
+
 .topnav__logo {
   display: inline-flex;
   align-items: center;
@@ -25,21 +43,25 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--pds-role-primary);
+  color: var(--topnav-on-bar);
   cursor: pointer;
 }
 
 .topnav__logo:focus-visible,
-.topnav__profile:focus-visible,
+.topnav__profile:focus-visible {
+  outline: var(--pds-border-width-focus) solid var(--topnav-on-bar);
+  outline-offset: var(--pds-border-width-focus);
+}
+
 .topnav__cat:focus-visible {
   outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
   outline-offset: var(--pds-border-width-focus);
 }
 
 .topnav__wordmark {
-  color: var(--pds-text-primary);
-  font: var(--type-body-lg-bold);
-  letter-spacing: 0.24em;
+  color: var(--topnav-on-bar);
+  font: var(--pds-font-weight-regular) 22px/1 var(--type-family);
+  letter-spacing: 0.3em;
 }
 
 .topnav__search { flex: 1; max-width: 560px; }
@@ -61,7 +83,7 @@
   line-height: 1.2;
 }
 
-.topnav__muted { color: var(--pds-text-tertiary); }
+.topnav__muted { color: color-mix(in srgb, var(--topnav-on-bar) 75%, transparent); }
 
 .topnav__profile {
   display: inline-flex;

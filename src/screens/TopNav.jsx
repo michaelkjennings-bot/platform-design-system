@@ -5,7 +5,7 @@ import { useReview } from '../review/ReviewContext.jsx';
 import './TopNav.css';
 
 // Placeholder brand for the white-labelled prototype. Change it here only.
-export const BRAND = 'HONEY';
+export const BRAND = 'BIRDY';
 
 export const NAV_CATEGORIES = [
   { id: 'grocery', label: 'Grocery' },
@@ -18,16 +18,24 @@ export const NAV_CATEGORIES = [
   { id: 'weekly', label: 'Weekly deals' },
 ];
 
-/** Honeycomb mark: three filled cells and one outlined cell, in the primary role colour. */
-export function HiveMark({ size = 32 }) {
+/** Bird mark: body, raised wing and beak in currentColor; the eye is cut out. */
+export function BirdMark({ size = 34 }) {
   return (
-    <svg className="hive-mark" width={size} height={size} viewBox="0 0 26 24" aria-hidden="true">
-      <g fill="currentColor">
-      <polygon points="6.20,3.50 10.10,5.75 10.10,10.25 6.20,12.50 2.30,10.25 2.30,5.75" />
-      <polygon points="15.21,3.50 19.10,5.75 19.10,10.25 15.21,12.50 11.31,10.25 11.31,5.75" />
-      <polygon points="10.70,11.30 14.60,13.55 14.60,18.05 10.70,20.30 6.81,18.05 6.81,13.55" />
+    <svg className="bird-mark" width={size} height={size * 0.8} viewBox="0 0 50 40" aria-hidden="true">
+      <defs>
+        <mask id="bird-eye">
+          <rect width="50" height="40" fill="white" />
+          <circle cx="36.5" cy="12" r="1.9" fill="black" />
+        </mask>
+      </defs>
+      <g fill="currentColor" mask="url(#bird-eye)">
+        {/* Body: sweeps from the tail up to the round head */}
+        <path d="M2 31.5C12 36 27 36.5 35 28.5C40.5 23 42.5 16 40 11.5C37.5 7 31 6.5 28.5 11C27 14 26.5 18 23 22C18 27 10.5 30 2 31.5Z" />
+        {/* Wing: lifted up and back */}
+        <path d="M25.5 18.5C19 17.5 13.5 12.5 13 2.5C18.5 5 23.5 9.5 27 15Z" />
+        {/* Beak */}
+        <path d="M40.2 9.6L47.5 12.6L40.6 15Z" />
       </g>
-      <polygon points="19.71,10.70 24.13,13.25 24.13,18.35 19.71,20.90 15.29,18.35 15.29,13.25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -41,9 +49,10 @@ export default function TopNav({ category, onCategory, query = '', onQuery, onHo
   const live = new Set(['grocery', 'dining', 'online']);
   return (
     <header className="topnav">
+      <div className="topnav__brandbar">
       <div className="topnav__bar">
         <button type="button" className="topnav__logo" onClick={onHome} aria-label={`${BRAND} home`}>
-          <HiveMark />
+          <BirdMark />
           <span className="topnav__wordmark" aria-hidden="true">{BRAND}</span>
         </button>
 
@@ -76,6 +85,7 @@ export default function TopNav({ category, onCategory, query = '', onQuery, onHo
             <Avatar size="md" initials="MJ" aria-hidden="true" />
           </button>
         </div>
+      </div>
       </div>
 
       <nav className="topnav__cats" aria-label="Offer categories">
