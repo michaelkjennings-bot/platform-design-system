@@ -48,7 +48,9 @@ export function ReviewProvider({ children }) {
   const [tokenOverride, setTokenOverride] = useState(null); // { name, cssVar, value }
   // Who is viewing: the designer (Offers prototype) or the design lead (lead view, desktop only).
   const [persona, setPersonaState] = useState(prefs.persona === 'lead' ? 'lead' : 'designer');
-  const [screen, setScreen] = useState(() => new URLSearchParams(window.location.search).get('screen') || 'feed');
+  // The demo always opens on the offers feed, even from an old ?screen=activated link
+  // (slide 21). Activate on the Kroger offer moves to Offer activated in-app.
+  const [screen, setScreen] = useState('feed');
   // Offer state lives here so it survives moving between the feed and Offer activated,
   // and switching between mobile and desktop. A reload resets it.
   const [savedOffers, setSavedOffers] = useState(() => new Set());
