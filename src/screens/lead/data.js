@@ -204,6 +204,32 @@ export const SERIES = [
   { id: 'quality', label: 'Quality', values: [40, 46, 44, 50, 55, 52, 58, 63, 61, 67, 71] },
 ];
 
+// Per-designer progress for the Team progress filter. Sample data, like the rest of the lead view.
+export const DESIGNERS = ['Ana Ruiz', 'Chloe Park', 'Dev Patel', 'Marcus Webb'];
+
+export const DESIGNER_SERIES = {
+  'Ana Ruiz': [
+    { id: 'adoption', label: 'Adoption', values: [70, 72, 75, 78, 80, 82, 85, 88, 90, 93, 95] },
+    { id: 'speed', label: 'Speed', values: [55, 58, 60, 62, 64, 68, 70, 72, 75, 78, 82] },
+    { id: 'quality', label: 'Quality', values: [50, 52, 55, 58, 60, 62, 66, 68, 70, 72, 76] },
+  ],
+  'Chloe Park': [
+    { id: 'adoption', label: 'Adoption', values: [58, 60, 61, 65, 66, 70, 73, 75, 79, 82, 86] },
+    { id: 'speed', label: 'Speed', values: [44, 45, 50, 48, 54, 57, 55, 61, 66, 70, 73] },
+    { id: 'quality', label: 'Quality', values: [36, 42, 40, 47, 51, 49, 55, 60, 58, 64, 68] },
+  ],
+  'Dev Patel': [
+    { id: 'adoption', label: 'Adoption', values: [55, 57, 60, 63, 64, 66, 70, 72, 76, 79, 84] },
+    { id: 'speed', label: 'Speed', values: [52, 54, 58, 57, 62, 66, 64, 70, 73, 77, 80] },
+    { id: 'quality', label: 'Quality', values: [42, 48, 45, 52, 57, 55, 60, 64, 63, 69, 73] },
+  ],
+  'Marcus Webb': [
+    { id: 'adoption', label: 'Adoption', values: [48, 50, 52, 55, 57, 58, 62, 64, 66, 69, 72] },
+    { id: 'speed', label: 'Speed', values: [40, 42, 46, 45, 49, 52, 51, 56, 60, 63, 66] },
+    { id: 'quality', label: 'Quality', values: [34, 38, 37, 42, 46, 44, 49, 54, 52, 57, 61] },
+  ],
+};
+
 export const KPIS = [
   { id: 'adoption', label: 'Adoption', value: '72%', note: 'of new screens built from system components', delta: '▲ 8 pts vs last quarter', since: '▲ 8 pts since Oct 1', short: 'of new screens from system components' },
   { id: 'speed', label: 'Speed', value: '6.5 days', note: 'median time from design to shipped', delta: '▼ 2.1 days vs last quarter', since: '▼ 2.1 days since Oct 1', short: 'median design to shipped' },

@@ -196,6 +196,10 @@
 .lead .lead-section { border-radius: var(--pds-radius-lg); }
 .lead-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--pds-space-md); }
 
+/* Team progress: title with the designer filter beside it (label is visually hidden). */
+.lead-progress__title { display: flex; align-items: center; gap: var(--pds-space-md); flex-wrap: wrap; }
+.lead-progress__filter { min-width: 180px; }
+
 .lead-grid { display: grid; gap: var(--pds-space-md); }
 .lead-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lead-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }

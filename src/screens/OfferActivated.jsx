@@ -31,8 +31,6 @@ const TIPS = [
 // Desktop only: a few more offers to keep the page useful after activating.
 const MORE_OFFERS = ['target-oat-milk', 'walmart-bananas', 'starbucks-latte'].map((id) => OFFERS.find((o) => o.id === id));
 
-const goToFeed = () => { window.location.search = ''; };
-
 function SuccessMark() {
   return (
     <span className="activated__mark" aria-hidden="true" data-review-target="success-mark">
@@ -131,6 +129,7 @@ function MoreOffer({ offer }) {
 /** Desktop: top nav, breadcrumb, two-column body, then more offers. */
 function DesktopActivated() {
   const review = useReview();
+  const goToFeed = () => review?.goTo('feed');
   return (
     <div className="activated-page activated-page--desktop">
       <TopNav category="grocery" onCategory={goToFeed} onHome={goToFeed} />
@@ -192,6 +191,7 @@ export default function OfferActivated({ embedded = false }) {
   const [showTips, setShowTips] = useState(false);
   const review = useReview();
   if (review?.device === 'desktop' && !embedded) return <DesktopActivated />;
+  const goToFeed = () => review?.goTo('feed');
 
   // Inside the walkthrough preview the chrome is shown but does nothing.
   const goBack = () => { if (!embedded) goToFeed(); };

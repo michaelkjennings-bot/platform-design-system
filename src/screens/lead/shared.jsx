@@ -11,11 +11,11 @@ export const approvedCount = (p) => p.approvals.filter((a) => a.decision === 'ap
 export const yourApproval = (p) => p.approvals.find((a) => a.you);
 
 /** Native select styled as a PDS field. PDS has no Select in code yet. */
-export function SelectField({ label, value, onChange, options, className = '' }) {
+export function SelectField({ label, value, onChange, options, className = '', hideLabel = false }) {
   const id = `lead-select-${label.toLowerCase().replace(/\W+/g, '-')}`;
   return (
     <div className={`lead-select ${className}`.trim()}>
-      <label htmlFor={id} className="type-body-sm">{label}</label>
+      <label htmlFor={id} className={hideLabel ? 'visually-hidden' : 'type-body-sm'}>{label}</label>
       <div className="lead-select__control">
         <select id={id} value={value} onChange={(e) => onChange?.(e.target.value)}>
           {options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}

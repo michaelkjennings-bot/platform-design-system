@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Button, Container, Tabs, Tag, tabId } from '../../components';
-import { KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
+import { DESIGNERS, DESIGNER_SERIES, KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
 import { LineChart, Sparkline } from './charts.jsx';
 import { SelectField, approvedCount } from './shared.jsx';
 
@@ -26,19 +26,28 @@ function Kpi({ label, value, note, delta, variant = 'positive', children }) {
   );
 }
 
+const ALL_DESIGNERS = 'All designers';
+
 function TeamProgress() {
   const [metric, setMetric] = useState('all');
-  const series = metric === 'all' ? SERIES : SERIES.filter((s) => s.id === metric);
+  const [designer, setDesigner] = useState(ALL_DESIGNERS);
+  const base = designer === ALL_DESIGNERS ? SERIES : DESIGNER_SERIES[designer];
+  const series = metric === 'all' ? base : base.filter((s) => s.id === metric);
+  const who = designer === ALL_DESIGNERS ? 'whole team' : designer;
   return (
     <Container className="lead-card">
       <div className="lead-card__head">
-        <h2 className="lead-h2">Team progress</h2>
+        <div className="lead-progress__title">
+          <h2 className="lead-h2">Team progress</h2>
+          <SelectField label="Designer" hideLabel value={designer} onChange={setDesigner}
+            options={[ALL_DESIGNERS, ...DESIGNERS]} className="lead-progress__filter" />
+        </div>
         <a href="#report" className="lead-link" onClick={(e) => e.preventDefault()}>Open full report</a>
       </div>
       <Tabs id="team-metric" panelId="team-metric-panel" label="Metric" variant="subtle" tabs={METRIC_TABS} value={metric} onChange={setMetric} className="lead-tabs" />
       <div id="team-metric-panel" role="tabpanel" aria-labelledby={tabId('team-metric', metric)}>
-        <p className="type-body-sm lead-muted lead-chart__caption">% of each quarterly goal, whole team</p>
-        <LineChart series={series} labels={WEEKS} label="Team progress, percent of quarterly goal, Oct 1 to Dec 13" />
+        <p className="type-body-sm lead-muted lead-chart__caption">% of each quarterly goal, {who}</p>
+        <LineChart series={series} labels={WEEKS} label={`Team progress for ${who}, percent of quarterly goal, Oct 1 to Dec 13`} />
       </div>
     </Container>
   );

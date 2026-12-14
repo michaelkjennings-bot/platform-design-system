@@ -49,6 +49,10 @@ export function ReviewProvider({ children }) {
   // Who is viewing: the designer (Offers prototype) or the design lead (lead view, desktop only).
   const [persona, setPersonaState] = useState(prefs.persona === 'lead' ? 'lead' : 'designer');
   const [screen, setScreen] = useState(() => new URLSearchParams(window.location.search).get('screen') || 'feed');
+  // Offer state lives here so it survives moving between the feed and Offer activated,
+  // and switching between mobile and desktop. A reload resets it.
+  const [savedOffers, setSavedOffers] = useState(() => new Set());
+  const [activatedOffers, setActivatedOffers] = useState(() => new Set());
   const [panel, setPanel] = useState(null); // null | 'review' | 'settings'
   const [chatOpen, setChatOpen] = useState(false);
   const [view, setView] = useState(() => {
@@ -61,6 +65,24 @@ export function ReviewProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, device, persona }));
   }, [theme, device, persona]);
+
+  // In-app navigation between the designer screens, without reloading the page.
+  const goTo = useCallback((nextScreen) => {
+    setScreen(nextScreen);
+    const url = new URL(window.location.href);
+    if (nextScreen === 'feed') url.searchParams.delete('screen');
+    else url.searchParams.set('screen', nextScreen);
+    window.history.replaceState(null, '', url);
+    window.scrollTo(0, 0);
+    document.querySelector('.proto-screen')?.scrollTo({ top: 0 });
+  }, []);
+
+  const toggleSaved = useCallback((id) => setSavedOffers((prev) => {
+    const next = new Set(prev);
+    next.has(id) ? next.delete(id) : next.add(id);
+    return next;
+  }), []);
+  const activateOffer = useCallback((id) => setActivatedOffers((prev) => new Set(prev).add(id)), []);
 
   const setPersona = useCallback((next, nextScreen) => {
     setPersonaState(next);
@@ -120,7 +142,8 @@ export function ReviewProvider({ children }) {
 
   const value = useMemo(() => ({
     theme, setTheme, device, setDevice, tokenOverride, setTokenOverride,
-    persona, setPersona, screen,
+    persona, setPersona, screen, goTo,
+    savedOffers, toggleSaved, activatedOffers, activateOffer,
     panel, openPanel: (tab = 'review') => { setChatOpen(false); setPanel(tab); }, closePanel: () => setPanel(null),
     chatOpen, setChatOpen,
     view,
@@ -129,7 +152,7 @@ export function ReviewProvider({ children }) {
     openReport: (id, extra = {}) => { setPanel(null); setChatOpen(false); setView({ type: 'report', id, ...extra }); },
     closeView: () => setView(null),
     toast, showToast, copyLink,
-  }), [theme, device, tokenOverride, persona, setPersona, screen, panel, chatOpen, view, toast, showToast, copyLink]);
+  }), [theme, device, tokenOverride, persona, setPersona, screen, goTo, savedOffers, toggleSaved, activatedOffers, activateOffer, panel, chatOpen, view, toast, showToast, copyLink]);
 
   return <ReviewContext.Provider value={value}>{children}</ReviewContext.Provider>;
 }

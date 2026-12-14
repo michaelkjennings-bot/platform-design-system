@@ -14,6 +14,8 @@ const CATEGORIES = [
 // Tag variant for each expiry/status label.
 const STATUS_VARIANT = { new: 'informative', ending: 'warning' };
 
+const ACTIVATED_SCREEN_OFFER = 'kroger-eggs';
+
 export const OFFERS = [
   { id: 'kroger-eggs', category: 'grocery', retailer: 'Kroger', initials: 'KR', title: 'Any brand of eggs, 12 ct', cashback: '$1.50', status: 'Ends Sunday', statusType: 'ending' },
   { id: 'target-oat-milk', category: 'grocery', retailer: 'Target', initials: 'TG', title: 'Good & Gather oat milk, 64 oz', cashback: '$0.75', status: '3 days left', statusType: 'ending' },
@@ -75,8 +77,9 @@ export default function OffersFeed() {
   const review = useReview();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('grocery');
-  const [saved, setSaved] = useState(() => new Set());
-  const [activated, setActivated] = useState(() => new Set());
+  // Kept in the prototype context, so Back from Offer activated shows the offer as activated.
+  const saved = review.savedOffers;
+  const activated = review.activatedOffers;
   const desktop = review?.device === 'desktop';
   const tabsId = 'offer-categories';
   const panelId = 'offer-categories-panel';
@@ -90,12 +93,11 @@ export default function OffersFeed() {
     );
   }, [query, category]);
 
-  const toggleIn = (setter, id) =>
-    setter((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
+  // The Kroger offer is the one with a built Offer activated screen; the others confirm in place.
+  const activate = (id) => {
+    review.activateOffer(id);
+    if (id === ACTIVATED_SCREEN_OFFER) review.goTo('activated');
+  };
 
   return (
     <div className="offers-page">
@@ -166,8 +168,8 @@ export default function OffersFeed() {
                     offer={offer}
                     saved={saved.has(offer.id)}
                     activated={activated.has(offer.id)}
-                    onToggleSave={() => toggleIn(setSaved, offer.id)}
-                    onActivate={() => setActivated((prev) => new Set(prev).add(offer.id))}
+                    onToggleSave={() => review.toggleSaved(offer.id)}
+                    onActivate={() => activate(offer.id)}
                   />
                 </li>
               ))}
