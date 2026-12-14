@@ -110,7 +110,7 @@ export function DecisionForm({ proposal, decide, layout = 'row' }) {
         <DecisionTag decision={mine.decision} />
         <p className="type-body-sm">
           {mine.decision === 'approved' && proposal.status === 'approved'
-            ? 'All leads approved. The agent is adding it to Figma and code. It shows as In the system when it ships.'
+            ? 'All leads approved. It’s queued to be added to Figma and code, and shows as In the system once it ships.'
             : `You decided ${mine.at === 'Just now' ? 'just now' : `on ${mine.at}`}.`}
         </p>
       </div>
@@ -136,7 +136,7 @@ export function DecisionForm({ proposal, decide, layout = 'row' }) {
       </div>
       <p className="type-body-sm lead-muted">
         {last
-          ? 'You’re the last approver. Approving moves it to Approved, then the agent adds it to Figma and code.'
+          ? 'You’re the last approver. Approving moves it to Approved and queues it to be added to Figma and code.'
           : '“Needs a meeting” adds it to the next design review agenda. Everything else stays async.'}
       </p>
     </div>

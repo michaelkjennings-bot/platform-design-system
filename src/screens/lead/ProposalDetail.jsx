@@ -12,7 +12,7 @@ function Tracker({ proposal }) {
   const steps = [
     { label: 'Proposed', note: proposal.submitted },
     { label: proposal.status === 'declined' ? 'Declined' : 'In review', tag: proposal.status === 'declined' ? null : `${done} of ${total} approved` },
-    { label: 'Approved', note: proposal.status === 'approved' ? 'Agent is adding it' : '' },
+    { label: 'Approved', note: proposal.status === 'approved' ? 'Queued to add' : '' },
     { label: 'In the system', note: 'Added to PDS and code' },
   ];
   return (

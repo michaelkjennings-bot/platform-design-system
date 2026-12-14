@@ -203,7 +203,8 @@
 .lead-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: var(--pds-space-xs); padding: var(--pds-space-md); }
 .lead-kpi__value { font: var(--pds-font-weight-bold) 40px/48px var(--type-family); }
 .lead-kpi__value--md { font: var(--pds-font-weight-bold) 28px/36px var(--type-family); }
-.lead-kpi__row { display: flex; align-items: center; gap: var(--pds-space-sm); }
+.lead-kpi__value, .lead-kpi__value--md { white-space: nowrap; }
+.lead-kpi__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pds-space-xs) var(--pds-space-sm); }
 .lead-kpi .lead-spark { align-self: stretch; margin-top: var(--pds-space-sm); }
 
 .lead-row { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--pds-space-lg); align-items: stretch; }

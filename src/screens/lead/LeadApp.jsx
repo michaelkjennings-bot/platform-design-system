@@ -116,7 +116,7 @@ export default function LeadApp() {
     }));
     const first = p.by.split(' ')[0];
     showToast({
-      approved: `Approved. ${first} is notified, and the agent adds ${p.title} to Figma and code.`,
+      approved: `Approved. ${first} is notified, and ${p.title} is queued to be added to Figma and code.`,
       meeting: `Added to the next design review agenda. ${first} is notified.`,
       changes: `Changes requested. ${first} gets your comment.`,
     }[decision]);
