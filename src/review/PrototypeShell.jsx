@@ -1,5 +1,5 @@
 import React from 'react';
-import { ReviewProvider, useReview } from './ReviewContext.jsx';
+import { ReviewProvider, useReview, overrideVars } from './ReviewContext.jsx';
 import PrototypePanel from './PrototypePanel.jsx';
 import Assistant from './Assistant.jsx';
 import Walkthrough from './Walkthrough.jsx';
@@ -9,7 +9,7 @@ import './review.css';
 
 function Frame({ children }) {
   const { theme, device, tokenOverride, view, toast, persona } = useReview();
-  const style = tokenOverride ? { [tokenOverride.cssVar]: tokenOverride.value } : undefined;
+  const style = tokenOverride ? overrideVars(tokenOverride, theme) : undefined;
   return (
     <div className={`proto-stage proto-stage--${device}`} data-theme={theme} style={style}>
       <div className="proto-frame" data-device={device}>

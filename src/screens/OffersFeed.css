@@ -147,3 +147,14 @@
 [data-device='desktop'] .offer-card__cta {
   margin-top: auto;
 }
+
+[data-device='desktop'] .offers-feed__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-xs);
+}
+
+[data-device='desktop'] .offers-feed {
+  max-width: 1280px;
+  padding-inline: calc(2 * var(--pds-space-lg));
+}

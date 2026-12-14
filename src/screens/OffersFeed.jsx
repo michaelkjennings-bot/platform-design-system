@@ -2,6 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import { Check, CircleCheck, Heart, Search } from 'lucide-react';
 import { Avatar, Button, Container, IconButton, Tabs, Tag, TextField, tabId } from '../components';
 import { useReview } from '../review/ReviewContext.jsx';
+import TopNav from './TopNav.jsx';
 import './OffersFeed.css';
 
 const CATEGORIES = [
@@ -13,7 +14,7 @@ const CATEGORIES = [
 // Tag variant for each expiry/status label.
 const STATUS_VARIANT = { new: 'informative', ending: 'warning' };
 
-const OFFERS = [
+export const OFFERS = [
   { id: 'kroger-eggs', category: 'grocery', retailer: 'Kroger', initials: 'KR', title: 'Any brand of eggs, 12 ct', cashback: '$1.50', status: 'Ends Sunday', statusType: 'ending' },
   { id: 'target-oat-milk', category: 'grocery', retailer: 'Target', initials: 'TG', title: 'Good & Gather oat milk, 64 oz', cashback: '$0.75', status: '3 days left', statusType: 'ending' },
   { id: 'walmart-bananas', category: 'grocery', retailer: 'Walmart', initials: 'WM', title: 'Fresh bananas, 2 lb bag', cashback: '$0.50', status: 'New', statusType: 'new' },
@@ -76,6 +77,7 @@ export default function OffersFeed() {
   const [category, setCategory] = useState('grocery');
   const [saved, setSaved] = useState(() => new Set());
   const [activated, setActivated] = useState(() => new Set());
+  const desktop = review?.device === 'desktop';
   const tabsId = 'offer-categories';
   const panelId = 'offer-categories-panel';
 
@@ -97,7 +99,17 @@ export default function OffersFeed() {
 
   return (
     <div className="offers-page">
+      {desktop && (
+        <TopNav category={category} onCategory={setCategory} query={query} onQuery={setQuery} onHome={() => setCategory('grocery')} />
+      )}
       <main className="offers-feed">
+        {desktop ? (
+          <div className="offers-feed__title">
+            <h1 className="type-body-lg-bold">{CATEGORIES.find((c) => c.id === category).label} offers</h1>
+            <p className="type-body-sm offers-feed__earned">Activate an offer, buy the item, then scan your receipt.</p>
+          </div>
+        ) : (
+          <>
         <header className="offers-feed__header">
           <div>
             <h1 className="type-body-lg-bold">Offers</h1>
@@ -136,10 +148,13 @@ export default function OffersFeed() {
           onChange={setCategory}
         />
 
+          </>
+        )}
+
         <section
           id={panelId}
-          role="tabpanel"
-          aria-labelledby={tabId(tabsId, category)}
+          role={desktop ? undefined : 'tabpanel'}
+          aria-labelledby={desktop ? undefined : tabId(tabsId, category)}
           className="offers-feed__panel"
         >
           <h2 className="type-body-md-bold">Featured offers</h2>

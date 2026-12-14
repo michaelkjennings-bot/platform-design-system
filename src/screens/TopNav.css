@@ -1,0 +1,98 @@
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--pds-bg-primary);
+  border-bottom: var(--pds-border-width-default) solid var(--pds-border-decorative);
+}
+
+.topnav__bar,
+.topnav__cats ul {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: calc(2 * var(--pds-space-lg));
+}
+
+.topnav__bar { padding-block: var(--pds-space-md); }
+
+.topnav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pds-space-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pds-role-primary);
+  cursor: pointer;
+}
+
+.topnav__logo:focus-visible,
+.topnav__profile:focus-visible,
+.topnav__cat:focus-visible {
+  outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
+  outline-offset: var(--pds-border-width-focus);
+}
+
+.topnav__wordmark {
+  color: var(--pds-text-primary);
+  font: var(--type-body-lg-bold);
+  letter-spacing: 0.24em;
+}
+
+.topnav__search { flex: 1; max-width: 560px; }
+.topnav__search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topnav__search .pds-text-field { max-width: none; }
+
+.topnav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-sm);
+  margin-left: auto;
+}
+
+.topnav__earned {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: var(--pds-space-sm);
+  line-height: 1.2;
+}
+
+.topnav__muted { color: var(--pds-text-tertiary); }
+
+.topnav__profile {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pds-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.topnav__cats ul {
+  gap: var(--pds-space-xs);
+  list-style: none;
+  padding-block: 0;
+  overflow-x: auto;
+}
+
+.topnav__cat {
+  padding: var(--pds-space-sm) var(--pds-space-md);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--pds-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.topnav__cat:hover { background: var(--pds-state-primary-hover); }
+
+.topnav__cat[aria-current='page'] {
+  border-bottom-color: var(--pds-role-primary);
+  color: var(--pds-role-primary);
+  font-weight: var(--pds-font-weight-bold);
+}

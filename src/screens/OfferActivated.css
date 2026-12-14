@@ -146,3 +146,105 @@
 [data-device='desktop'] .activated {
   max-width: 560px;
 }
+
+/* ---------- Desktop: top nav, breadcrumb, two columns, more offers ---------- */
+.activated-desk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--pds-space-lg) calc(2 * var(--pds-space-lg)) calc(4 * var(--pds-space-lg));
+}
+
+.activated-desk__crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--pds-space-xs);
+  color: var(--pds-text-tertiary);
+}
+
+.activated-desk__crumbs [aria-current='page'] { color: var(--pds-text-primary); }
+
+.activated-desk__crumbs svg { width: var(--pds-icon-size-sm); height: var(--pds-icon-size-sm); }
+
+.activated-desk__back,
+.activated-desk__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pds-space-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pds-role-primary);
+  font: inherit;
+  font-weight: var(--pds-font-weight-bold);
+  cursor: pointer;
+}
+
+.activated-desk__link { text-decoration: underline; }
+
+.activated-desk__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: var(--pds-space-lg);
+  align-items: start;
+}
+
+.activated-desk__main,
+.activated-desk__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-lg);
+}
+
+.activated-desk__side {
+  position: sticky;
+  top: calc(var(--pds-space-lg) * 6);
+  gap: var(--pds-space-md);
+}
+
+.activated-desk__hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--pds-space-lg);
+}
+
+.activated-desk__hero > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-xs);
+}
+
+.activated-desk .activated__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.activated-desk__more-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--pds-space-md);
+}
+
+.activated-desk__more-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activated-desk__more-list > li { display: flex; }
+
+.activated__more-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-md);
+}
+
+.activated__more-card .activated__action { margin-top: auto; }

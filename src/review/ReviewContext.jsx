@@ -2,6 +2,30 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { reportLink } from './store.js';
 
 const ReviewContext = createContext(null);
+/**
+ * CSS variables a token preview sets. Changing role/primary also re-derives the
+ * states built from it (hover, pressed, container), the way a real token change
+ * would cascade through the tiers.
+ */
+export function overrideVars(override, theme = 'light') {
+  if (!override) return {};
+  const vars = { [override.cssVar]: override.value };
+  if (override.cssVar === '--pds-role-primary') {
+    const v = override.value;
+    const toward = theme === 'dark' ? 'white' : 'black';
+    const away = theme === 'dark' ? 'black' : 'white';
+    Object.assign(vars, {
+      '--pds-state-primary-hover': `color-mix(in srgb, ${v} 22%, transparent)`,
+      '--pds-state-primary-pressed': `color-mix(in srgb, ${v} 36%, transparent)`,
+      '--pds-state-primary-solid-hover': `color-mix(in srgb, ${v} 82%, ${toward})`,
+      '--pds-state-primary-solid-pressed': `color-mix(in srgb, ${v} 68%, ${toward})`,
+      '--pds-role-primary-container': `color-mix(in srgb, ${v} 16%, ${away})`,
+      '--pds-role-on-primary-container': `color-mix(in srgb, ${v} 45%, ${toward})`,
+    });
+  }
+  return vars;
+}
+
 export const useReview = () => useContext(ReviewContext);
 
 const PREFS_KEY = 'pds-prototype-prefs';
@@ -64,9 +88,10 @@ export function ReviewProvider({ children }) {
   useEffect(() => {
     if (!tokenOverride) return undefined;
     const root = document.documentElement;
-    root.style.setProperty(tokenOverride.cssVar, tokenOverride.value);
-    return () => root.style.removeProperty(tokenOverride.cssVar);
-  }, [tokenOverride]);
+    const vars = overrideVars(tokenOverride, theme);
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    return () => Object.keys(vars).forEach((k) => root.style.removeProperty(k));
+  }, [tokenOverride, theme]);
 
   const showToast = useCallback((message) => {
     clearTimeout(toastTimer.current);
