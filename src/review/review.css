@@ -517,6 +517,8 @@
   padding: var(--pds-space-lg);
   border-radius: var(--pds-container-radius);
   background: var(--pds-role-primary-container);
+  /* Soft shadow thrown to the left, so the panel lifts off the prototype side. */
+  box-shadow: -8px 0 16px -6px var(--pds-shadow-color);
 }
 
 /* Cards and fields sit on white inside the tinted panel. */
