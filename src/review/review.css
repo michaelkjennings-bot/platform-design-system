@@ -513,7 +513,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--pds-space-md);
+  /* Tinted panel so the review reads as separate from the prototype preview. */
+  padding: var(--pds-space-lg);
+  border-radius: var(--pds-container-radius);
+  background: var(--pds-role-primary-container);
 }
+
+/* Cards and fields sit on white inside the tinted panel. */
+.rv-walk__detail .pds-container,
+.rv-walk__detail input[type="text"],
+.rv-walk__detail textarea { background: var(--pds-bg-primary); }
 
 .rv-choices {
   display: flex;
@@ -531,6 +540,7 @@
 }
 
 .rv-choice {
+  background: var(--pds-bg-primary);
   display: flex;
   align-items: flex-start;
   gap: var(--pds-space-sm);
