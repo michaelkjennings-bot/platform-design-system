@@ -513,15 +513,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--pds-space-md);
-  /* Tinted panel so the review reads as separate from the prototype preview. */
+  /* Neutral panel plus a left shadow so the review reads as separate from the prototype preview. */
   padding: var(--pds-space-lg);
   border-radius: var(--pds-container-radius);
-  background: var(--pds-role-primary-container);
+  background: var(--pds-bg-tertiary);
   /* Soft shadow thrown to the left, so the panel lifts off the prototype side. */
   box-shadow: -8px 0 16px -6px var(--pds-shadow-color);
 }
 
-/* Cards and fields sit on white inside the tinted panel. */
+/* Cards and fields sit on white inside the neutral panel. */
 .rv-walk__detail .pds-container,
 .rv-walk__detail input[type="text"],
 .rv-walk__detail textarea { background: var(--pds-bg-primary); }
