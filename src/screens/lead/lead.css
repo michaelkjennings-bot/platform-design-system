@@ -197,8 +197,9 @@
 .lead-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--pds-space-md); }
 
 /* Team progress: title with the designer filter beside it (label is visually hidden). */
-.lead-progress__title { display: flex; align-items: center; gap: var(--pds-space-md); flex-wrap: wrap; }
-.lead-progress__filter { min-width: 180px; }
+.lead-progress__title { display: flex; align-items: center; gap: var(--pds-space-sm); flex-wrap: wrap; }
+.lead-progress__title .lead-h2 { margin-right: var(--pds-space-sm); }
+.lead-progress__filter { min-width: 160px; }
 
 .lead-grid { display: grid; gap: var(--pds-space-md); }
 .lead-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -28,7 +28,8 @@ function Kpi({ label, value, note, delta, variant = 'positive', children }) {
 
 const ALL_DESIGNERS = 'All designers';
 
-function TeamProgress() {
+// Period and surface are shared with the page filters, so changing either place updates both.
+function TeamProgress({ period, setPeriod, surface, setSurface }) {
   const [metric, setMetric] = useState('all');
   const [designer, setDesigner] = useState(ALL_DESIGNERS);
   const base = designer === ALL_DESIGNERS ? SERIES : DESIGNER_SERIES[designer];
@@ -41,6 +42,10 @@ function TeamProgress() {
           <h2 className="lead-h2">Team progress</h2>
           <SelectField label="Designer" hideLabel value={designer} onChange={setDesigner}
             options={[ALL_DESIGNERS, ...DESIGNERS]} className="lead-progress__filter" />
+          <SelectField label="Chart time period" hideLabel value={period} onChange={setPeriod}
+            options={PERIODS} className="lead-progress__filter" />
+          <SelectField label="Chart surface" hideLabel value={surface} onChange={setSurface}
+            options={SURFACES} className="lead-progress__filter" />
         </div>
         <a href="#report" className="lead-link" onClick={(e) => e.preventDefault()}>Open full report</a>
       </div>
@@ -128,7 +133,7 @@ export default function Overview(props) {
 
       <div className="lead-row">
         <div className="lead-col">
-          <TeamProgress />
+          <TeamProgress period={period} setPeriod={setPeriod} surface={surface} setSurface={setSurface} />
           <div className="lead-grid lead-grid--3">
             {KPIS.map((k) => {
               const s = SERIES.find((x) => x.id === k.id);
