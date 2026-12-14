@@ -34,7 +34,7 @@ function ReviewTab() {
 
 function parseTokenChange(input) {
   const match = input.trim().match(/^([\w/.-]+)\s*(?:→|->|=|:|\s)\s*(.+)$/);
-  if (!match) return { error: 'Use the form token → value, e.g. role/primary → #6B2C91' };
+  if (!match) return { error: 'Use the form token → value, e.g. role/primary → #5274FF' };
   const [, name, value] = match;
   const cssVar = tokenToVar(name);
   const exists = getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim() !== '';
@@ -44,7 +44,7 @@ function parseTokenChange(input) {
 
 export function SettingsForm() {
   const { theme, setTheme, device, setDevice, tokenOverride, setTokenOverride } = useReview();
-  const [draft, setDraft] = useState(tokenOverride ? `${tokenOverride.name} → ${tokenOverride.value}` : 'role/primary → #6B2C91');
+  const [draft, setDraft] = useState(tokenOverride ? `${tokenOverride.name} → ${tokenOverride.value}` : 'role/primary → #5274FF');
   const [error, setError] = useState('');
 
   const preview = (e) => {
