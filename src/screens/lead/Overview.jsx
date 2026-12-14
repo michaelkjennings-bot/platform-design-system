@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Button, Container, Tabs, Tag, tabId } from '../../components';
-import { DESIGNERS, DESIGNER_SERIES, KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
+import { DESIGNERS, PERIOD_LABELS, progressSeries, KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
 import { LineChart, Sparkline } from './charts.jsx';
 import { SelectField, approvedCount } from './shared.jsx';
 
@@ -32,9 +32,10 @@ const ALL_DESIGNERS = 'All designers';
 function TeamProgress({ period, setPeriod, surface, setSurface }) {
   const [metric, setMetric] = useState('all');
   const [designer, setDesigner] = useState(ALL_DESIGNERS);
-  const base = designer === ALL_DESIGNERS ? SERIES : DESIGNER_SERIES[designer];
+  const base = progressSeries(designer, period, surface);
+  const labels = PERIOD_LABELS[period] || WEEKS;
   const series = metric === 'all' ? base : base.filter((s) => s.id === metric);
-  const who = designer === ALL_DESIGNERS ? 'whole team' : designer;
+  const who = [designer === ALL_DESIGNERS ? 'whole team' : designer, surface === 'All surfaces' ? null : surface].filter(Boolean).join(', ');
   return (
     <Container className="lead-card">
       <div className="lead-card__head">
@@ -51,8 +52,8 @@ function TeamProgress({ period, setPeriod, surface, setSurface }) {
       </div>
       <Tabs id="team-metric" panelId="team-metric-panel" label="Metric" variant="subtle" tabs={METRIC_TABS} value={metric} onChange={setMetric} className="lead-tabs" />
       <div id="team-metric-panel" role="tabpanel" aria-labelledby={tabId('team-metric', metric)}>
-        <p className="type-body-sm lead-muted lead-chart__caption">% of each quarterly goal, {who}</p>
-        <LineChart series={series} labels={WEEKS} label={`Team progress for ${who}, percent of quarterly goal, Oct 1 to Dec 13`} />
+        <p className="type-body-sm lead-muted lead-chart__caption">% of goal, {who}, {period.toLowerCase()}</p>
+        <LineChart series={series} labels={labels} label={`Team progress for ${who}, percent of goal, ${period.toLowerCase()}`} />
       </div>
     </Container>
   );
