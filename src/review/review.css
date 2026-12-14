@@ -579,3 +579,16 @@
 
 /* Tags keep their own width inside cards (Container stretches children). */
 .rv-walk__detail .pds-tag { align-self: flex-start; }
+
+/* ---------- Viewing as (persona switch) ---------- */
+.rv-viewing-as {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-sm);
+  margin: 0 var(--pds-space-lg) var(--pds-space-md);
+  padding: var(--pds-space-md);
+  border-radius: var(--pds-radius-md);
+  background: var(--pds-role-primary-container);
+  color: var(--pds-role-on-primary-container);
+}
+.rv-viewing-as .rv-muted { color: var(--pds-role-on-primary-container); }

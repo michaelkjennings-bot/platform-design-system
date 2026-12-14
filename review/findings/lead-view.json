@@ -1,0 +1,78 @@
+{
+  "screen": "lead",
+  "screenTitle": "Lead view (overview, review queue, proposal detail)",
+  "builtBy": "Claude Code from the Figma lead view mocks, 14 Dec 2026",
+  "brief": "Build the chosen lead view screens (Overview A with tabs, Review queue A with Table/Inbox toggle, Proposal detail A) from PDS components and tokens.",
+  "findings": [
+    {
+      "id": "chart",
+      "kind": "invented",
+      "title": "Line chart and sparklines",
+      "target": "team-progress",
+      "what": "Built the multi-line chart and the trend card sparklines by hand in SVG.",
+      "why": "PDS has no chart, sparkline or stat tile component.",
+      "tokens": ["border/decorative", "text/tertiary"],
+      "suggestion": "Add Line Chart, Sparkline and Stat Tile components."
+    },
+    {
+      "id": "series-colours",
+      "kind": "invented",
+      "title": "Chart series colours",
+      "target": "team-progress",
+      "what": "Used raw hex values for the three series (#5274FF, #0E8C99, #304499), checked for 3:1 contrast on white.",
+      "why": "PDS has no data-viz tokens.",
+      "tokens": [],
+      "suggestion": "Adopt dataviz/series-* tokens. See docs/proposals/data-viz-palette.md."
+    },
+    {
+      "id": "select",
+      "kind": "invented",
+      "title": "Select field",
+      "target": "filters",
+      "what": "Styled a native select to look like a PDS Text Field.",
+      "why": "PDS has a Select in Figma but not in code.",
+      "tokens": ["field/border", "field/radius", "field/bg"],
+      "suggestion": "Build the Select component in code."
+    },
+    {
+      "id": "segmented",
+      "kind": "invented",
+      "title": "Table / Inbox toggle",
+      "target": "queue-view",
+      "what": "Built a two-option segmented control.",
+      "why": "PDS has no segmented control.",
+      "tokens": ["role/primary-container", "border/decorative"],
+      "suggestion": "Add a Segmented Control component."
+    },
+    {
+      "id": "table",
+      "kind": "invented",
+      "title": "Data table",
+      "target": "queue-table",
+      "what": "Built the review queue table with plain table markup and PDS tokens.",
+      "why": "PDS has no table component.",
+      "tokens": ["bg/inverse", "text/inverse", "bg/tertiary", "border/decorative"],
+      "suggestion": "Add a Data Table with sortable headers and an unread row style."
+    },
+    {
+      "id": "stepper",
+      "kind": "invented",
+      "title": "Status tracker and progress bar",
+      "target": "proposal-tracker",
+      "what": "Built the four-step tracker and the approvals progress bar.",
+      "why": "PDS has no stepper or progress component.",
+      "tokens": ["role/primary", "role/primary-container", "role/neutral-container"],
+      "suggestion": "Add Stepper and Progress Bar components."
+    },
+    {
+      "id": "card-style",
+      "kind": "borrowed-token",
+      "title": "KPI card border",
+      "target": "kpi-cards",
+      "what": "Cards use border/interactive and radius/sm to match the Figma KPI style.",
+      "why": "Container only offers border/decorative with radius/lg.",
+      "tokens": ["border/interactive", "radius/sm"],
+      "suggestion": "Add a 'metric' style to Container, or a Stat Tile component."
+    }
+  ]
+}

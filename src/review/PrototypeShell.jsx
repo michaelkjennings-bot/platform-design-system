@@ -8,7 +8,7 @@ import { Toast } from './ui.jsx';
 import './review.css';
 
 function Frame({ children }) {
-  const { theme, device, tokenOverride, view, toast } = useReview();
+  const { theme, device, tokenOverride, view, toast, persona } = useReview();
   const style = tokenOverride ? { [tokenOverride.cssVar]: tokenOverride.value } : undefined;
   return (
     <div className={`proto-stage proto-stage--${device}`} data-theme={theme} style={style}>
@@ -18,7 +18,7 @@ function Frame({ children }) {
         {view?.type === 'report' && <ReportView key={view.id} />}
         {view?.type === 'reports' && <PastReports />}
         <PrototypePanel />
-        {!view && <Assistant />}
+        {!view && persona !== 'lead' && <Assistant />}
         <Toast message={toast} />
       </div>
     </div>

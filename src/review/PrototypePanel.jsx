@@ -103,8 +103,27 @@ export function SettingsForm() {
 }
 
 /** Avatar → sheet (mobile) or drawer (desktop) with Review and Settings tabs. */
+/** Designer / Lead switch at the top of the panel. Lead view is desktop only. */
+function ViewingAs() {
+  const { persona, setPersona } = useReview();
+  return (
+    <section className="rv-viewing-as" aria-labelledby="viewing-as-label">
+      <p id="viewing-as-label" className="type-body-sm">Viewing as</p>
+      <div className="rv-segmented" role="group" aria-labelledby="viewing-as-label">
+        <Button variant={persona === 'designer' ? 'solid' : 'outline'} aria-pressed={persona === 'designer'} onClick={() => setPersona('designer')}>
+          Designer
+        </Button>
+        <Button variant={persona === 'lead' ? 'solid' : 'outline'} aria-pressed={persona === 'lead'} onClick={() => setPersona('lead')}>
+          Lead
+        </Button>
+      </div>
+      <p className="type-body-sm rv-muted">Lead view opens the overview dashboard and review queue. Desktop only.</p>
+    </section>
+  );
+}
+
 export default function PrototypePanel() {
-  const { panel, openPanel, closePanel, device } = useReview();
+  const { panel, openPanel, closePanel, device, persona } = useReview();
   if (!panel) return null;
   const tabsId = 'proto-panel-tabs';
   const panelId = 'proto-panel-body';
@@ -114,9 +133,10 @@ export default function PrototypePanel() {
       <LayerHeader
         id="proto-panel-title"
         title="Prototype"
-        subtitle={`${FINDINGS.screenTitle} · built by an agent from a brief`}
+        subtitle={persona === 'lead' ? 'Lead view · sample data' : `${FINDINGS.screenTitle} · built by an agent from a brief`}
         onClose={closePanel}
       />
+      <ViewingAs />
       <Tabs id={tabsId} panelId={panelId} label="Prototype tools" variant="neutral" fill tabs={TABS} value={panel} onChange={openPanel} />
       <div id={panelId} role="tabpanel" aria-labelledby={tabId(tabsId, panel)} className="rv-panel-body">
         {panel === 'review' ? <ReviewTab /> : <SettingsForm />}

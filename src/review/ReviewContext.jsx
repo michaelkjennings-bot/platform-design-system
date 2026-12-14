@@ -22,6 +22,9 @@ export function ReviewProvider({ children }) {
   const [theme, setTheme] = useState(prefs.theme || 'light');
   const [device, setDevice] = useState(prefs.device || (window.innerWidth >= 900 ? 'desktop' : 'mobile'));
   const [tokenOverride, setTokenOverride] = useState(null); // { name, cssVar, value }
+  // Who is viewing: the designer (Offers prototype) or the design lead (lead view, desktop only).
+  const [persona, setPersonaState] = useState(prefs.persona === 'lead' ? 'lead' : 'designer');
+  const [screen, setScreen] = useState(() => new URLSearchParams(window.location.search).get('screen') || 'feed');
   const [panel, setPanel] = useState(null); // null | 'review' | 'settings'
   const [chatOpen, setChatOpen] = useState(false);
   const [view, setView] = useState(() => {
@@ -32,8 +35,22 @@ export function ReviewProvider({ children }) {
   const toastTimer = useRef();
 
   useEffect(() => {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, device }));
-  }, [theme, device]);
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, device, persona }));
+  }, [theme, device, persona]);
+
+  const setPersona = useCallback((next, nextScreen) => {
+    setPersonaState(next);
+    setDevice(next === 'lead' ? 'desktop' : 'mobile');
+    if (nextScreen) {
+      setScreen(nextScreen);
+      const url = new URL(window.location.href);
+      url.searchParams.set('screen', nextScreen);
+      window.history.replaceState(null, '', url);
+    }
+    setPanel(null);
+    setChatOpen(false);
+    window.scrollTo(0, 0);
+  }, []);
 
   // Keep the address bar in step with an open report, so it can be shared as is.
   useEffect(() => {
@@ -78,6 +95,7 @@ export function ReviewProvider({ children }) {
 
   const value = useMemo(() => ({
     theme, setTheme, device, setDevice, tokenOverride, setTokenOverride,
+    persona, setPersona, screen,
     panel, openPanel: (tab = 'review') => { setChatOpen(false); setPanel(tab); }, closePanel: () => setPanel(null),
     chatOpen, setChatOpen,
     view,
@@ -86,7 +104,7 @@ export function ReviewProvider({ children }) {
     openReport: (id, extra = {}) => { setPanel(null); setChatOpen(false); setView({ type: 'report', id, ...extra }); },
     closeView: () => setView(null),
     toast, showToast, copyLink,
-  }), [theme, device, tokenOverride, panel, chatOpen, view, toast, showToast, copyLink]);
+  }), [theme, device, tokenOverride, persona, setPersona, screen, panel, chatOpen, view, toast, showToast, copyLink]);
 
   return <ReviewContext.Provider value={value}>{children}</ReviewContext.Provider>;
 }

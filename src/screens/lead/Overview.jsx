@@ -1,0 +1,139 @@
+import React, { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { Button, Container, Tabs, Tag, tabId } from '../../components';
+import { KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
+import { LineChart, Sparkline } from './charts.jsx';
+import { SelectField, approvedCount } from './shared.jsx';
+
+const PERIODS = ['Current quarter', 'Last 30 days', 'Last quarter', 'Year to date'];
+const SURFACES = ['All surfaces', 'Consumer app', 'Mobile app', 'Web', 'Internal tools'];
+const METRIC_TABS = [
+  { id: 'all', label: 'All metrics' },
+  { id: 'adoption', label: 'Adoption' },
+  { id: 'speed', label: 'Speed' },
+  { id: 'quality', label: 'Quality' },
+];
+
+function Kpi({ label, value, note, delta, variant = 'positive', children }) {
+  return (
+    <div className="lead-kpi">
+      <p className="type-body-md-bold lead-muted">{label}</p>
+      <p className="lead-kpi__value">{value}</p>
+      <p className="type-body-sm lead-muted">{note}</p>
+      <Tag variant={variant}>{delta}</Tag>
+      {children}
+    </div>
+  );
+}
+
+function TeamProgress() {
+  const [metric, setMetric] = useState('all');
+  const series = metric === 'all' ? SERIES : SERIES.filter((s) => s.id === metric);
+  return (
+    <Container className="lead-card">
+      <div className="lead-card__head">
+        <h2 className="lead-h2">Team progress</h2>
+        <a href="#report" className="lead-link" onClick={(e) => e.preventDefault()}>Open full report</a>
+      </div>
+      <Tabs id="team-metric" panelId="team-metric-panel" label="Metric" variant="subtle" tabs={METRIC_TABS} value={metric} onChange={setMetric} className="lead-tabs" />
+      <div id="team-metric-panel" role="tabpanel" aria-labelledby={tabId('team-metric', metric)}>
+        <p className="type-body-sm lead-muted lead-chart__caption">% of each quarterly goal, whole team</p>
+        <LineChart series={series} labels={WEEKS} label="Team progress, percent of quarterly goal, Oct 1 to Dec 13" />
+      </div>
+    </Container>
+  );
+}
+
+function NeedsReview({ proposals, openProposal, go }) {
+  const open = proposals.filter((p) => OPEN_STATUSES.includes(p.status));
+  const unread = open.filter((p) => p.unread).length;
+  return (
+    <Container className="lead-card lead-needs">
+      <div className="lead-card__head">
+        <h2 className="lead-h2">Needs your review</h2>
+        {unread > 0 && <Tag variant="informative">{unread} new</Tag>}
+      </div>
+      <ul className="lead-needs__list">
+        {open.map((p) => (
+          <li key={p.id}>
+            <button type="button" className="lead-needs__row" onClick={() => openProposal(p.id)}>
+              <span className={`lead-dot${p.unread ? '' : ' lead-dot--read'}`} aria-label={p.unread ? 'Unread' : undefined} />
+              <span className="lead-needs__text">
+                <span className="type-body-md-bold">{p.title}</span>
+                <span className="type-body-sm lead-muted">{p.by} · {p.type}</span>
+              </span>
+              <span className="type-body-sm lead-muted lead-nowrap">{approvedCount(p)} of {p.approvals.length} approved</span>
+              <ChevronRight aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Button variant="outline" className="lead-full" onClick={() => go({ page: 'queue' })}>Open review queue</Button>
+    </Container>
+  );
+}
+
+export default function Overview(props) {
+  const [period, setPeriod] = useState(PERIODS[0]);
+  const [surface, setSurface] = useState(SURFACES[0]);
+  const open = props.proposals.filter((p) => OPEN_STATUSES.includes(p.status));
+  const stats = STATS.map((s) => (s.label === 'Waiting for review'
+    ? { ...s, value: String(open.length), delta: `${open.filter((p) => p.unread).length} new` }
+    : s));
+
+  return (
+    <div className="lead-page">
+      <div className="lead-page__head">
+        <div>
+          <h1 className="lead-title">Good morning, {LEAD.name.split(' ')[0]}</h1>
+          <p className="lead-muted">How the system is doing across product teams this quarter. <Tag variant="warning">Sample data</Tag></p>
+        </div>
+        <div className="lead-filters">
+          <SelectField label="Time period" value={period} onChange={setPeriod} options={PERIODS} />
+          <SelectField label="Surface" value={surface} onChange={setSurface} options={SURFACES} />
+        </div>
+      </div>
+
+      <Container className="lead-section">
+        <div className="lead-card__head">
+          <h2 className="lead-h2">System health</h2>
+          <span className="type-body-sm lead-muted">Baselines set in month one</span>
+        </div>
+        <div className="lead-grid lead-grid--3">
+          {KPIS.map((k) => <Kpi key={k.id} {...k} />)}
+        </div>
+      </Container>
+
+      <Container className="lead-section">
+        <h2 className="lead-h2">Quality and review</h2>
+        <div className="lead-grid lead-grid--5">
+          {stats.map((s) => (
+            <div key={s.label} className="lead-kpi lead-kpi--small">
+              <p className="type-body-sm lead-muted">{s.label}</p>
+              <p className="lead-kpi__row"><span className="lead-kpi__value lead-kpi__value--md">{s.value}</span><Tag variant={s.variant}>{s.delta}</Tag></p>
+              <p className="type-body-sm lead-muted">{s.note}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+
+      <div className="lead-row">
+        <div className="lead-col">
+          <TeamProgress />
+          <div className="lead-grid lead-grid--3">
+            {KPIS.map((k) => {
+              const s = SERIES.find((x) => x.id === k.id);
+              return (
+                <Kpi key={k.id} label={k.label} value={k.value} note={k.short} delta={k.since}>
+                  <Sparkline id={k.id} values={s.values} />
+                  <p className="type-body-sm lead-muted">{period}</p>
+                </Kpi>
+              );
+            })}
+          </div>
+        </div>
+        <NeedsReview {...props} />
+      </div>
+    </div>
+  );
+}
