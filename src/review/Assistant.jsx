@@ -4,11 +4,11 @@ import { Button, IconButton, TextField } from '../components';
 import { useReview } from './ReviewContext.jsx';
 import { FINDINGS, KINDS } from './content.js';
 
-const SUGGESTIONS = ['Review prototype', 'Dark mode', 'Desktop view', 'Past reports'];
+const SUGGESTIONS = ['Review prototype', 'Lead view', 'Dark mode', 'Desktop view', 'Past reports'];
 
 const GREETING = {
   from: 'assistant',
-  text: 'Hi Mike. I can review this prototype, switch the theme or screen size, or open past reports.',
+  text: 'Hi Mike. I can review this prototype, open the lead view, switch the theme or screen size, or open past reports.',
 };
 
 function summary() {
@@ -39,6 +39,7 @@ export default function Assistant() {
 
   const reply = (text) => {
     const t = text.toLowerCase();
+    if (/\blead\b|manager/.test(t)) return { text: 'Opening the lead view on desktop.', run: () => review.setPersona('lead') };
     if (/review|check|walk/.test(t)) return { text: summary(), action: 'review' };
     if (/past|report|history/.test(t)) return { text: 'Opening past reports.', run: review.openReports };
     if (/dark/.test(t)) return { text: 'Switched to dark mode.', run: () => review.setTheme('dark') };
