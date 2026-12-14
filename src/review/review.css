@@ -552,7 +552,7 @@
   cursor: pointer;
 }
 
-.rv-choice:hover { background: var(--pds-state-primary-hover); }
+.rv-choice:hover { background: var(--pds-bg-tertiary); }
 
 .rv-choice.is-selected {
   border-color: var(--pds-role-primary);
@@ -600,7 +600,6 @@
   margin: 0 var(--pds-space-lg) var(--pds-space-md);
   padding: var(--pds-space-md);
   border-radius: var(--pds-radius-md);
-  background: var(--pds-role-primary-container);
-  color: var(--pds-role-on-primary-container);
+  background: var(--pds-bg-tertiary);
+  color: var(--pds-text-primary);
 }
-.rv-viewing-as .rv-muted { color: var(--pds-role-on-primary-container); }
