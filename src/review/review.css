@@ -330,7 +330,8 @@
   box-shadow: var(--pds-shadow-sm-x) var(--pds-shadow-sm-y) var(--pds-shadow-sm-blur) var(--pds-shadow-sm-spread) var(--pds-shadow-color);
 }
 
-.rv-fab:hover { background: var(--pds-state-primary-hover); }
+/* The hover token is see-through, so layer it over a solid fill: this button floats over page content. */
+.rv-fab:hover { background: linear-gradient(var(--pds-state-primary-hover), var(--pds-state-primary-hover)) var(--pds-bg-primary); }
 
 .rv-fab:focus-visible {
   outline: var(--pds-border-width-focus) solid var(--pds-state-focus);
