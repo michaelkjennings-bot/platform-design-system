@@ -429,3 +429,5 @@
 .lead-decision__field { max-width: none; }
 .lead-decision__actions { display: flex; flex-wrap: wrap; gap: var(--pds-space-sm); }
 .lead-decided { display: flex; align-items: center; gap: var(--pds-space-md); }
+.lead-next { display: flex; align-items: center; justify-content: space-between; gap: var(--pds-space-md); padding-top: var(--pds-space-md); border-top: var(--pds-border-width-default) solid var(--pds-border-decorative); }
+.lead-next:focus, .lead-title:focus { outline: none; }

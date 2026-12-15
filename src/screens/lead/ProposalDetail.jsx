@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { Container, Tag } from '../../components';
 import { useReview } from '../../review/ReviewContext.jsx';
-import { ApprovalsHead, ApprovalRows, DecisionForm, ProposalVisual, StatusTag, approvedCount, yourApproval } from './shared.jsx';
+import { ApprovalsHead, ApprovalRows, DecisionForm, NextUp, ProposalVisual, StatusTag, approvedCount, yourApproval } from './shared.jsx';
 
 /** Proposed → In review → Approved → In the system. PDS has no stepper yet. */
 function Tracker({ proposal }) {
@@ -31,7 +31,10 @@ function Tracker({ proposal }) {
   );
 }
 
-export default function ProposalDetail({ proposal, decide, go }) {
+export default function ProposalDetail({ proposal, proposals, openProposal, decide, go }) {
+  const titleRef = useRef(null);
+  // Opening a proposal (from a list or Next) starts you at its title.
+  useEffect(() => { titleRef.current?.focus({ preventScroll: true }); }, [proposal.id]);
   const { setPersona } = useReview();
   const openInPrototype = () => {
     setPersona('designer', 'activated');
@@ -64,7 +67,7 @@ export default function ProposalDetail({ proposal, decide, go }) {
       <Container className="lead-card">
         <div className="lead-card__head">
           <div className="lead-tags">
-            <h1 className="lead-title">{proposal.title}</h1>
+            <h1 className="lead-title" ref={titleRef} tabIndex={-1}>{proposal.title}</h1>
             <Tag variant="neutral">{proposal.type}</Tag>
             <StatusTag status={proposal.status} />
           </div>
@@ -107,7 +110,8 @@ export default function ProposalDetail({ proposal, decide, go }) {
             <h2 className="lead-h2">Your decision</h2>
             {last && (mine.decision === 'pending' || mine.decision === 'meeting') && <span className="type-body-sm lead-muted">You’re the last approver</span>}
           </div>
-          <DecisionForm proposal={proposal} decide={decide} />
+          <DecisionForm key={proposal.id} proposal={proposal} decide={decide} />
+          <NextUp key={`next-${proposal.id}`} proposal={proposal} proposals={proposals} onNext={openProposal} onQueue={() => go({ page: 'queue' })} />
         </Container>
       )}
     </div>

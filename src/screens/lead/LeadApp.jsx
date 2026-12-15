@@ -115,8 +115,11 @@ export default function LeadApp() {
       return { ...x, approvals, status, unread: false };
     }));
     const first = p.by.split(' ')[0];
+    const last = p.approvals.every((a) => a.you || a.decision === 'approved');
     showToast({
-      approved: `Approved. ${first} is notified, and ${p.title} is queued to be added to Figma and code.`,
+      approved: last
+        ? `Approved. ${first} is notified, and ${p.title} is queued to be added to Figma and code.`
+        : `Approved. ${first} is notified. It still needs the other leads.`,
       meeting: `Added to the next design review agenda. ${first} is notified.`,
       changes: `Changes requested. ${first} gets your comment.`,
     }[decision]);

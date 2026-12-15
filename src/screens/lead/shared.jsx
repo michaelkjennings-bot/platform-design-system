@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { ChevronDown, CircleCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, CircleCheck } from 'lucide-react';
 import { Avatar, Button, Tag, TextField } from '../../components';
-import { STATUS } from './data.js';
+import { OPEN_STATUSES, STATUS } from './data.js';
 import { Progress } from './charts.jsx';
 
 export const StatusTag = ({ status }) => <Tag variant={STATUS[status].variant}>{STATUS[status].label}</Tag>;
@@ -9,6 +9,41 @@ export const StatusTag = ({ status }) => <Tag variant={STATUS[status].variant}>{
 export const approvedCount = (p) => p.approvals.filter((a) => a.decision === 'approved').length;
 
 export const yourApproval = (p) => p.approvals.find((a) => a.you);
+
+const justDecided = (p) => yourApproval(p)?.at === 'Just now';
+
+/** Still waiting on you, in queue order starting after the current proposal. Anything you decided this session is skipped. */
+export function needsYou(proposals, currentId) {
+  const at = proposals.findIndex((p) => p.id === currentId);
+  return [...proposals.slice(at + 1), ...proposals.slice(0, at)].filter((p) => {
+    const mine = yourApproval(p);
+    return mine && OPEN_STATUSES.includes(p.status) && ['pending', 'meeting'].includes(mine.decision) && !justDecided(p);
+  });
+}
+
+/** Appears once you've decided, so you can keep reviewing without going back to the list. */
+export function NextUp({ proposal, proposals, onNext, onQueue }) {
+  const ref = useRef(null);
+  const show = justDecided(proposal);
+  // The button you clicked is gone, so move focus here instead of losing it.
+  useEffect(() => { if (show) ref.current?.focus({ preventScroll: true }); }, [show]);
+  if (!show) return null;
+  const left = needsYou(proposals, proposal.id);
+  const next = left[0];
+  return (
+    <div className="lead-next" ref={ref} tabIndex={-1} role="group" aria-label="Next proposal">
+      <div>
+        <p className="type-body-md-bold">{next ? `Up next: ${next.title}` : 'You’re all caught up'}</p>
+        <p className="type-body-sm lead-muted">
+          {next ? `${next.by} · ${next.type} · ${left.length} left to review` : 'Nothing else is waiting on you.'}
+        </p>
+      </div>
+      {next
+        ? <Button variant="solid" endIcon={<ArrowRight />} aria-label={`Next: ${next.title}`} onClick={() => onNext(next.id)}>Next</Button>
+        : onQueue && <Button variant="outline" onClick={onQueue}>Back to review queue</Button>}
+    </div>
+  );
+}
 
 /** Native select styled as a PDS field. PDS has no Select in code yet. */
 export function SelectField({ label, value, onChange, options, className = '', hideLabel = false }) {
@@ -83,7 +118,7 @@ export function ApprovalRows({ proposal, compact = false }) {
                 <p className="type-body-sm">{compact ? `“${a.comment}”` : a.comment}</p>
               </>
             ) : (
-              <p className="type-body-sm lead-muted">{a.you && a.decision === 'pending' ? 'Waiting on you' : 'No decision yet'}</p>
+              <p className="type-body-sm lead-muted">{a.decision !== 'pending' ? 'No comment' : a.you ? 'Waiting on you' : 'No decision yet'}</p>
             )}
           </div>
           {compact ? <DecisionTag decision={a.decision} /> : (
@@ -98,21 +133,25 @@ export function ApprovalRows({ proposal, compact = false }) {
 /** Approve / Request changes / Needs a meeting. Shows the outcome once you've decided. */
 export function DecisionForm({ proposal, decide, layout = 'row' }) {
   const [comment, setComment] = useState('');
+  const [changing, setChanging] = useState(false);
   const mine = yourApproval(proposal);
   const first = proposal.by.split(' ')[0];
   const others = proposal.approvals.filter((a) => !a.you);
   const last = others.every((a) => a.decision === 'approved');
 
   if (!mine) return null;
-  if (mine.decision !== 'pending' && mine.decision !== 'meeting') {
+  const meetingNow = mine.decision === 'meeting' && justDecided(proposal);
+  if ((mine.decision !== 'pending' && mine.decision !== 'meeting') || (meetingNow && !changing)) {
     return (
       <div className="lead-decided" role="status">
         <DecisionTag decision={mine.decision} />
         <p className="type-body-sm">
           {mine.decision === 'approved' && proposal.status === 'approved'
             ? 'All leads approved. It’s queued to be added to Figma and code, and shows as In the system once it ships.'
+            : meetingNow ? 'It’s on the next design review agenda.'
             : `You decided ${mine.at === 'Just now' ? 'just now' : `on ${mine.at}`}.`}
         </p>
+        {meetingNow && <button type="button" className="lead-link lead-link--button" onClick={() => setChanging(true)}>Change decision</button>}
       </div>
     );
   }

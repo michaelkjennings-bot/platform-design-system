@@ -3,7 +3,7 @@ import { Inbox, Search, Table2 } from 'lucide-react';
 import { Avatar, Container, Tabs, Tag, tabId } from '../../components';
 import { OPEN_STATUSES, STATUS, STATUS_FLOW, TYPE_GROUP } from './data.js';
 import {
-  ApprovalsHead, ApprovalRows, DecisionForm, ProposalVisual, Segmented, SelectField, StatusTag, approvedCount, yourApproval,
+  ApprovalsHead, ApprovalRows, DecisionForm, NextUp, ProposalVisual, Segmented, SelectField, StatusTag, approvedCount, yourApproval,
 } from './shared.jsx';
 
 const VIEWS = [
@@ -153,6 +153,7 @@ function InboxView({ proposals, openProposal, decide }) {
           <div className="lead-decision-box">
             <h3 className="type-body-md-bold">Your decision</h3>
             <DecisionForm key={selected.id} proposal={selected} decide={decide} />
+            <NextUp key={`next-${selected.id}`} proposal={selected} proposals={proposals} onNext={(id) => { setTab('me'); setSelectedId(id); }} />
           </div>
         </Container>
       )}
