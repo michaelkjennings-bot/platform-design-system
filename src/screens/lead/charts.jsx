@@ -75,9 +75,10 @@ export function Sparkline({ values, id, height = 64 }) {
 }
 
 /** Thin progress bar (PDS has no progress component yet). */
-export function Progress({ value, max, label }) {
+/** live: still filling up, so a light keeps running to the leading edge. */
+export function Progress({ value, max, label, live = false }) {
   return (
-    <div className="lead-progress" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={label}>
+    <div className={`lead-progress${live ? ' lead-progress--live' : ''}${value === max ? ' lead-progress--full' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={label}>
       <span style={{ width: `${(value / max) * 100}%` }} />
     </div>
   );

@@ -28,7 +28,7 @@ function AvatarMenu({ onClose }) {
   }, [onClose]);
   const items = [
     { icon: Repeat, title: 'Switch to designer view', note: 'Back to the Offers prototype', run: () => setPersona('designer') },
-    { icon: Settings, title: 'Prototype settings', note: 'Dark mode, device, tokens', run: () => openPanel('settings') },
+    { icon: Settings, title: 'Settings', note: 'Dark mode', run: () => openPanel('settings') },
     { icon: FileText, title: 'Past reports', note: 'Review reports from designers', run: () => openReports() },
   ];
   return (
@@ -60,7 +60,7 @@ function Header({ section, onSection }) {
     <header className="lead-header">
       <div className="lead-header__bar">
         <div className="lead-header__brand">
-          <span className="type-body-lg-bold">PDS Studio</span>
+          <span className="type-body-lg-bold">Spatial Studio</span>
           <Tag variant="accent">Lead view</Tag>
         </div>
         <div className="lead-header__tools">
@@ -112,14 +112,14 @@ export default function LeadApp() {
       const approvals = x.approvals.map((a) => (a.you ? { ...a, decision, comment, at: 'Just now' } : a));
       const allApproved = approvals.every((a) => a.decision === 'approved');
       const status = decision === 'approved' ? (allApproved ? 'approved' : 'review') : decision === 'meeting' ? 'meeting' : 'changes';
-      return { ...x, approvals, status, unread: false };
+      return { ...x, approvals, status, unread: false, decidedAt: Date.now() };
     }));
     const first = p.by.split(' ')[0];
     const last = p.approvals.every((a) => a.you || a.decision === 'approved');
+    // The last approval plays an overlay instead of a toast, see ApprovalMoment.jsx.
+    if (decision === 'approved' && last) return;
     showToast({
-      approved: last
-        ? `Approved. ${first} is notified, and ${p.title} is queued to be added to Figma and code.`
-        : `Approved. ${first} is notified. It still needs the other leads.`,
+      approved: `Approved. ${first} is notified. It still needs the other leads.`,
       meeting: `Added to the next design review agenda. ${first} is notified.`,
       changes: `Changes requested. ${first} gets your comment.`,
     }[decision]);

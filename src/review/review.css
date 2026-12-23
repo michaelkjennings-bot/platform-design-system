@@ -13,7 +13,9 @@
   font: var(--type-body-md);
 }
 
+/* No PDS token for panel width yet. */
 .proto-frame {
+  --rv-dock-width: 420px;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -42,6 +44,9 @@
   height: 100%;
   overflow-y: auto;
 }
+
+/* Docked review: the prototype gives up space instead of being covered. */
+.proto-frame--docked .proto-screen { margin-right: var(--rv-dock-width); }
 
 /* ---------- Shared ---------- */
 .rv-muted { color: var(--pds-text-tertiary); }
@@ -89,6 +94,13 @@
   z-index: 20;
 }
 
+.rv-overlay--dock {
+  left: auto;
+  width: var(--rv-dock-width);
+}
+
+.rv-overlay[data-theme='dark'] { color-scheme: dark; }
+
 .rv-scrim {
   position: absolute;
   inset: 0;
@@ -119,11 +131,17 @@
   border-radius: var(--pds-radius-lg) var(--pds-radius-lg) 0 0;
 }
 
+.rv-panel--dock {
+  inset: 0;
+  border-left: var(--pds-border-width-default) solid var(--pds-border-decorative);
+  box-shadow: none;
+}
+
 .rv-panel--drawer {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(420px, 100%);
+  width: min(var(--rv-dock-width), 100%);
 }
 
 .rv-panel--page {
@@ -258,10 +276,12 @@
   height: calc(var(--pds-space-lg) - var(--pds-space-xs));
   border-radius: var(--pds-radius-full);
   background: var(--pds-color-white);
-  transition: transform 120ms ease;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  transition: transform 160ms ease;
 }
 
-.rv-switch__track[aria-checked='true'] { background: var(--pds-role-primary); }
+/* On: coloured track, white knob on the right. Not role/primary, which is white in dark mode and hides the knob. */
+.rv-switch__track[aria-checked='true'] { background: var(--pds-signal-on); }
 .rv-switch__track[aria-checked='true'] .rv-switch__thumb { transform: translateX(calc(var(--pds-space-lg) - var(--pds-space-xs))); }
 
 .rv-switch__track:focus-visible {
@@ -490,6 +510,7 @@
   border: var(--pds-border-width-default) solid var(--pds-container-border);
   border-radius: var(--pds-container-radius);
   background: var(--pds-bg-primary);
+  color: var(--pds-text-primary);
 }
 
 .rv-page--desktop .rv-preview__box { height: 560px; }
@@ -598,9 +619,40 @@
   display: flex;
   flex-direction: column;
   gap: var(--pds-space-sm);
-  margin: 0 var(--pds-space-lg) var(--pds-space-md);
   padding: var(--pds-space-md);
   border-radius: var(--pds-radius-md);
   background: var(--pds-bg-tertiary);
   color: var(--pds-text-primary);
+}
+
+/* ---------- Edge light ---------- */
+/* A light circles the item under review until a decision is picked, then holds still.
+   It marks the one active thing on screen, so use it on one element at a time. */
+@property --rv-edge {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 270deg;
+}
+
+.rv-edge-light { position: relative; }
+
+.rv-edge-light::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--pds-border-width-default) * -1);
+  padding: var(--pds-border-width-focus);
+  border-radius: inherit;
+  background: conic-gradient(from var(--rv-edge), transparent 0 45%, color-mix(in srgb, var(--pds-signal-active) 35%, transparent) 65%, var(--pds-signal-active) 95%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: rv-edge-run 3s linear infinite;
+}
+
+.rv-edge-light--decided::before { animation-play-state: paused; }
+
+@keyframes rv-edge-run { to { --rv-edge: 630deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-edge-light::before { animation: none; }
 }

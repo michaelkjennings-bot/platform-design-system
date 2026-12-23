@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { Button, Container, Tabs, Tag, tabId } from '../../components';
 import { DESIGNERS, PERIOD_LABELS, progressSeries, KPIS, LEAD, OPEN_STATUSES, SERIES, STATS, WEEKS } from './data.js';
 import { LineChart, Sparkline } from './charts.jsx';
+import { CornerFrame, LIVING_CHART, LivingChart } from './LivingChart.jsx';
 import { SelectField, approvedCount } from './shared.jsx';
 
 const PERIODS = ['Current quarter', 'Last 30 days', 'Last quarter', 'Year to date'];
@@ -20,7 +21,7 @@ function Kpi({ label, value, note, delta, variant = 'positive', children }) {
       <p className="type-body-md-bold lead-muted">{label}</p>
       <p className="lead-kpi__value">{value}</p>
       <p className="type-body-sm lead-muted">{note}</p>
-      <Tag variant={variant}>{delta}</Tag>
+      <Tag variant={variant} className="lead-trend">{delta}</Tag>
       {children}
     </div>
   );
@@ -29,8 +30,7 @@ function Kpi({ label, value, note, delta, variant = 'positive', children }) {
 const ALL_DESIGNERS = 'All designers';
 
 // Period and surface are shared with the page filters, so changing either place updates both.
-function TeamProgress({ period, setPeriod, surface, setSurface }) {
-  const [metric, setMetric] = useState('all');
+function TeamProgress({ period, setPeriod, surface, setSurface, metric, setMetric }) {
   const [designer, setDesigner] = useState(ALL_DESIGNERS);
   const base = progressSeries(designer, period, surface);
   const labels = PERIOD_LABELS[period] || WEEKS;
@@ -53,7 +53,9 @@ function TeamProgress({ period, setPeriod, surface, setSurface }) {
       <Tabs id="team-metric" panelId="team-metric-panel" label="Metric" variant="subtle" tabs={METRIC_TABS} value={metric} onChange={setMetric} className="lead-tabs" />
       <div id="team-metric-panel" role="tabpanel" aria-labelledby={tabId('team-metric', metric)}>
         <p className="type-body-sm lead-muted lead-chart__caption">% of goal, {who}, {period.toLowerCase()}</p>
-        <LineChart series={series} labels={labels} label={`Team progress for ${who}, percent of goal, ${period.toLowerCase()}`} />
+        {LIVING_CHART
+          ? <LivingChart series={base} metric={metric} labels={labels} label={`Team progress for ${who}, percent of goal, ${period.toLowerCase()}`} />
+          : <LineChart series={series} labels={labels} label={`Team progress for ${who}, percent of goal, ${period.toLowerCase()}`} />}
       </div>
     </Container>
   );
@@ -91,6 +93,7 @@ function NeedsReview({ proposals, openProposal, go }) {
 export default function Overview(props) {
   const [period, setPeriod] = useState(PERIODS[0]);
   const [surface, setSurface] = useState(SURFACES[0]);
+  const [metric, setMetric] = useState('all');
   const open = props.proposals.filter((p) => OPEN_STATUSES.includes(p.status));
   const stats = STATS.map((s) => (s.label === 'Waiting for review'
     ? { ...s, value: String(open.length), delta: `${open.filter((p) => p.unread).length} new` }
@@ -125,7 +128,7 @@ export default function Overview(props) {
           {stats.map((s) => (
             <div key={s.label} className="lead-kpi lead-kpi--small">
               <p className="type-body-sm lead-muted">{s.label}</p>
-              <p className="lead-kpi__row"><span className="lead-kpi__value lead-kpi__value--md">{s.value}</span><Tag variant={s.variant}>{s.delta}</Tag></p>
+              <p className="lead-kpi__row"><span className="lead-kpi__value lead-kpi__value--md">{s.value}</span><Tag variant={s.variant} className={/[▲▼]/.test(s.delta) ? 'lead-trend' : undefined}>{s.delta}</Tag></p>
               <p className="type-body-sm lead-muted">{s.note}</p>
             </div>
           ))}
@@ -134,8 +137,9 @@ export default function Overview(props) {
 
       <div className="lead-row">
         <div className="lead-col">
-          <TeamProgress period={period} setPeriod={setPeriod} surface={surface} setSurface={setSurface} />
-          <div className="lead-grid lead-grid--3">
+          <TeamProgress period={period} setPeriod={setPeriod} surface={surface} setSurface={setSurface} metric={metric} setMetric={setMetric} />
+          <div className="lead-grid lead-grid--3 living-cards">
+            {LIVING_CHART && <CornerFrame index={KPIS.findIndex((k) => k.id === metric)} />}
             {KPIS.map((k) => {
               const s = SERIES.find((x) => x.id === k.id);
               return (

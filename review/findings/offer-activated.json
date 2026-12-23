@@ -10,7 +10,7 @@
       "title": "Success check mark",
       "target": "success-mark",
       "what": "Drew a bare check icon at the XXL avatar size (80px) as a success mark. It uses brand teal, not the success colours.",
-      "why": "PDS has no success-icon component.",
+      "why": "The system has no success-icon component.",
       "tokens": ["role/primary", "avatar/xxl/size (borrowed)"],
       "suggestion": "Add a Success Icon component that uses the status/success tokens."
     },
@@ -20,7 +20,7 @@
       "title": "Step list badges",
       "target": "step-badges",
       "what": "Built a numbered step list with round icon badges sized with avatar/md/size.",
-      "why": "PDS has no step-list pattern, so it borrowed the closest size token.",
+      "why": "The system has no step-list pattern, so it borrowed the closest size token.",
       "tokens": ["avatar/md/size", "role/primary-container", "role/on-primary-container"],
       "suggestion": "Add a Step List pattern with its own size tokens."
     },

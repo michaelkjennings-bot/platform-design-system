@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Button, Container, IconButton, Tag, TextField } from '../components';
 import OfferActivated from '../screens/OfferActivated.jsx';
-import { useReview } from './ReviewContext.jsx';
+import { overrideVars, useReview } from './ReviewContext.jsx';
 import { DECISIONS, FINDINGS, KINDS, REVIEWER } from './content.js';
 import { newReportId } from './store.js';
 import { LayerHeader, Overlay } from './ui.jsx';
@@ -10,6 +10,7 @@ import { LayerHeader, Overlay } from './ui.jsx';
 /** A live, non-interactive copy of the screen with the item under review outlined. */
 function Preview({ finding }) {
   const boxRef = useRef(null);
+  const { theme, tokenOverride } = useReview();
 
   useEffect(() => {
     const box = boxRef.current;
@@ -29,7 +30,7 @@ function Preview({ finding }) {
   return (
     <figure className="rv-preview">
       <span className="rv-preview__label type-body-sm">{KINDS[finding.kind].badge}</span>
-      <div className="rv-preview__box" ref={boxRef}>
+      <div className="rv-preview__box" ref={boxRef} data-theme={theme} style={overrideVars(tokenOverride, theme)}>
         <div className="rv-preview__screen">
           <OfferActivated embedded />
         </div>
@@ -97,7 +98,7 @@ export default function Walkthrough() {
           <Preview finding={finding} />
 
           <form className="rv-walk__detail" onSubmit={next}>
-            <Container as="section" padding="medium" aria-labelledby="rv-finding-title">
+            <Container key={finding.id} as="section" padding="medium" className={`rv-edge-light${answer.decision ? ' rv-edge-light--decided' : ''}`} aria-labelledby="rv-finding-title">
               <Tag variant={KINDS[finding.kind].variant}>{KINDS[finding.kind].label}</Tag>
               <h3 id="rv-finding-title" className="type-body-md-bold">{finding.title}</h3>
               <p className="type-body-sm"><strong>What the agent did:</strong> {finding.what}</p>

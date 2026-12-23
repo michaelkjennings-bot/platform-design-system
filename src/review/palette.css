@@ -1,0 +1,51 @@
+/*
+ * Spatial Studio status colours. A barely tinted background with the colour carried by the text.
+ * Mint = good, rose = worse or declined, violet = waiting on someone, sky = new, grey = a label.
+ * Only on the tool's own surfaces (data-studio). The prototype under review keeps its own colours.
+ */
+[data-studio][data-theme='dark'] {
+  --pds-status-success-container: var(--pds-color-mint-15);
+  --pds-status-on-success-container: var(--pds-color-mint-80);
+  --pds-status-error-container: var(--pds-color-rose-15);
+  --pds-status-on-error-container: var(--pds-color-rose-80);
+  --pds-status-warning-container: var(--pds-color-violet-15);
+  --pds-status-on-warning-container: var(--pds-color-violet-80);
+  --pds-status-info-container: var(--pds-color-sky-15);
+  --pds-status-on-info-container: var(--pds-color-sky-80);
+}
+[data-studio][data-theme='light'] {
+  --pds-status-success-container: var(--pds-color-mint-95);
+  --pds-status-on-success-container: var(--pds-color-mint-35);
+  --pds-status-error-container: var(--pds-color-rose-95);
+  --pds-status-on-error-container: var(--pds-color-rose-35);
+  --pds-status-warning-container: var(--pds-color-violet-95);
+  --pds-status-on-warning-container: var(--pds-color-violet-35);
+  --pds-status-info-container: var(--pds-color-sky-95);
+  --pds-status-on-info-container: var(--pds-color-sky-35);
+}
+
+/* Dark mode: a hairline in the tag's own colour, and cards that step up from the page. */
+[data-studio][data-theme='dark'] {
+  --studio-card: #111214;
+  --studio-card-inner: #18191c;
+  --studio-card-border: #232529;
+  --studio-card-inner-border: #2a2c31;
+  --studio-glow: #0f2f9e;
+}
+/* Set per theme wrapper, so a prototype shown inside the tool never picks the outline up. */
+[data-theme] { --studio-tag-line: 0%; --studio-tag-line-quiet: 0%; }
+[data-studio][data-theme='dark'] { --studio-tag-line: 26%; --studio-tag-line-quiet: 14%; }
+.pds-tag { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--studio-tag-line, 0%), transparent); }
+.pds-tag--neutral,
+.pds-tag--accent { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--studio-tag-line-quiet, 0%), transparent); }
+
+/* Pills are for statuses. Trends are coloured text. */
+.pds-tag.lead-trend { padding-inline: 0; background: none; box-shadow: none; }
+
+[data-studio][data-theme='dark'] .lead .lead-card,
+[data-studio][data-theme='dark'] .lead .lead-section { border-color: var(--studio-card-border); background: var(--studio-card); }
+[data-studio][data-theme='dark'] .lead .lead-kpi { border-color: var(--studio-card-inner-border); background: var(--studio-card-inner); }
+[data-studio][data-theme='dark'] .rv-edge-light { background: var(--studio-card-inner); }
+
+/* New rows step forward, not back. */
+[data-studio][data-theme='dark'] .lead-table { --pds-bg-tertiary: var(--studio-card-inner); --pds-bar-bg: transparent; }

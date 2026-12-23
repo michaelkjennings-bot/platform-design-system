@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { Container, Tag } from '../../components';
 import { useReview } from '../../review/ReviewContext.jsx';
@@ -6,6 +6,24 @@ import { ApprovalsHead, ApprovalRows, DecisionForm, NextUp, ProposalVisual, Stat
 
 /** Proposed → In review → Approved → In the system. PDS has no stepper yet. */
 function Tracker({ proposal }) {
+  const ref = useRef(null);
+  const before = useRef(proposal);
+  const [advanced, setAdvanced] = useState(null);
+  // You approve at the bottom of the page, so the step waits to move until you can see it.
+  useEffect(() => {
+    const was = before.current;
+    before.current = proposal;
+    if (was.id !== proposal.id || was.status === proposal.status || proposal.status !== 'approved') return undefined;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setAdvanced(proposal.id);
+      seen.disconnect();
+    }, { threshold: 1, rootMargin: '-130px 0px 0px 0px' });
+    seen.observe(ref.current);
+    return () => seen.disconnect();
+  }, [proposal]);
+  // A light runs ahead of the current step while the proposal is still moving.
+  const moving = ['new', 'review', 'approved'].includes(proposal.status);
   const done = approvedCount(proposal);
   const total = proposal.approvals.length;
   const at = { new: 1, review: 1, meeting: 1, changes: 1, approved: 2, system: 3, declined: 1 }[proposal.status];
@@ -13,10 +31,10 @@ function Tracker({ proposal }) {
     { label: 'Proposed', note: proposal.submitted },
     { label: proposal.status === 'declined' ? 'Declined' : 'In review', tag: proposal.status === 'declined' ? null : `${done} of ${total} approved` },
     { label: 'Approved', note: proposal.status === 'approved' ? 'Queued to add' : '' },
-    { label: 'In the system', note: 'Added to PDS and code' },
+    { label: 'In the system', note: 'Added to the design system and code' },
   ];
   return (
-    <ol className="lead-tracker" aria-label="Proposal status">
+    <ol ref={ref} className={`lead-tracker${moving ? ' lead-tracker--moving' : ''}${advanced === proposal.id ? ' lead-tracker--advance' : ''}`} aria-label="Proposal status">
       {steps.map((s, i) => {
         const state = i < at ? 'done' : i === at ? 'current' : 'todo';
         return (

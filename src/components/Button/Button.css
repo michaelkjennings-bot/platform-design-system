@@ -36,11 +36,11 @@
 
 /* Outline */
 .pds-button--outline {
-  background: var(--pds-utility-transparent);
-  border-color: var(--pds-role-primary);
+  background: var(--pds-action-secondary-bg);
+  border-color: var(--pds-action-secondary-border);
   color: var(--pds-role-primary);
 }
-.pds-button--outline:hover:not(:disabled) { background: var(--pds-state-primary-hover); }
+.pds-button--outline:hover:not(:disabled) { background: var(--pds-action-secondary-hover); }
 .pds-button--outline:active:not(:disabled) { background: var(--pds-state-primary-pressed); }
 
 /* Ghost */

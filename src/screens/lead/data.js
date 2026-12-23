@@ -44,7 +44,7 @@ export const PROPOSALS = [
     foundBy: 'Agent build, logged gap',
     preview: 'invented-mark',
     whatAgentDid: 'Drew an 80px success mark on the Offer activated screen. The system has no success icon.',
-    reason: 'A confirmation screen needs a clear success state, and nothing in PDS covers it.',
+    reason: 'A confirmation screen needs a clear success state, and nothing in the system covers it.',
     proposal: 'Add a Success Icon component: Lucide circle-check, 48px, coloured with status/success.',
     tokens: 'role/primary, avatar/xxl/size (borrowed)',
     approvals: [
@@ -88,7 +88,7 @@ export const PROPOSALS = [
     source: 'Offer activated prototype',
     foundBy: 'Agent build, borrowed token',
     whatAgentDid: 'Sized numbered step badges with avatar/md/size.',
-    reason: 'PDS has no step-list pattern, so the agent borrowed the closest size token.',
+    reason: 'The system has no step-list pattern, so the agent borrowed the closest size token.',
     proposal: 'Add step/badge/size so step lists stop borrowing avatar tokens.',
     tokens: 'avatar/md/size (borrowed), role/primary-container',
     approvals: [eng('approved', 'One new size token is fine.', '13 Dec, 4:20pm'), pm('pending', '', ''), lead()],
@@ -261,7 +261,7 @@ export const KPIS = [
 
 export const STATS = [
   { label: 'Open UI bugs', value: '9', delta: '▼ 3', variant: 'positive', note: 'tagged design-system' },
-  { label: 'Open issues', value: '23', delta: '▲ 4', variant: 'warning', note: 'components, tokens, docs' },
+  { label: 'Open issues', value: '23', delta: '▲ 4', variant: 'negative', note: 'components, tokens, docs' },
   { label: 'Design–eng rework', value: '1.4', delta: '▼ 0.6', variant: 'positive', note: 'handoff loops per feature' },
   { label: 'Waiting for review', value: '7', delta: '3 new', variant: 'informative', note: 'proposals in the queue' },
   { label: 'Time to decision', value: '2.3 days', delta: '▼ 1.5 days', variant: 'positive', note: 'median lead approval' },

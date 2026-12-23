@@ -8,11 +8,14 @@ import { Toast } from './ui.jsx';
 import './review.css';
 
 function Frame({ children }) {
-  const { theme, device, tokenOverride, view, toast, persona } = useReview();
-  const style = tokenOverride ? overrideVars(tokenOverride, theme) : undefined;
+  const { theme, toolTheme, device, tokenOverride, view, toast, persona, panel } = useReview();
+  // The lead view is part of the review tool, so it follows the tool's theme.
+  const isLead = persona === 'lead';
+  const style = tokenOverride && !isLead ? overrideVars(tokenOverride, theme) : undefined;
+  const docked = panel && device === 'desktop' && persona !== 'lead';
   return (
-    <div className={`proto-stage proto-stage--${device}`} data-theme={theme} style={style}>
-      <div className="proto-frame" data-device={device}>
+    <div className={`proto-stage proto-stage--${device}`} data-studio={isLead ? '' : undefined} data-theme={isLead ? toolTheme : theme} style={style}>
+      <div className={`proto-frame${docked ? ' proto-frame--docked' : ''}`} data-device={device}>
         <div className="proto-screen">{children}</div>
         {view?.type === 'walkthrough' && <Walkthrough />}
         {view?.type === 'report' && <ReportView key={view.id} />}

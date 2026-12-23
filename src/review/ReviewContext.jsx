@@ -28,6 +28,18 @@ export function overrideVars(override, theme = 'light') {
 
 export const useReview = () => useContext(ReviewContext);
 
+/**
+ * The review tool keeps its own theme, separate from the prototype under review, so the
+ * two never read as one product. The lead view's Settings switch changes it, and it is
+ * remembered. ?tool=light or ?tool=dark in the address wins on load.
+ */
+const TOOL_THEMES = ['light', 'dark'];
+const DEFAULT_TOOL_THEME = 'dark';
+const readToolTheme = (saved) => {
+  const asked = new URLSearchParams(window.location.search).get('tool');
+  return [asked, saved].find((t) => TOOL_THEMES.includes(t)) || DEFAULT_TOOL_THEME;
+};
+
 const PREFS_KEY = 'pds-prototype-prefs';
 const readPrefs = () => {
   try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch { return {}; }
@@ -44,6 +56,7 @@ export const tokenToVar = (name) =>
 export function ReviewProvider({ children }) {
   const prefs = readPrefs();
   const [theme, setTheme] = useState(prefs.theme || 'light');
+  const [toolTheme, setToolThemeState] = useState(() => readToolTheme(prefs.toolTheme));
   const [device, setDevice] = useState(prefs.device || (window.innerWidth >= 900 ? 'desktop' : 'mobile'));
   const [tokenOverride, setTokenOverride] = useState(null); // { name, cssVar, value }
   // Who is viewing: the designer (Offers prototype) or the design lead (lead view, desktop only).
@@ -65,8 +78,16 @@ export function ReviewProvider({ children }) {
   const toastTimer = useRef();
 
   useEffect(() => {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, device, persona }));
-  }, [theme, device, persona]);
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ theme, toolTheme, device, persona }));
+  }, [theme, toolTheme, device, persona]);
+
+  const setToolTheme = useCallback((next) => {
+    setToolThemeState(next);
+    // Drop the address override, or a reload would undo the switch.
+    const url = new URL(window.location.href);
+    url.searchParams.delete('tool');
+    window.history.replaceState(null, '', url);
+  }, []);
 
   // In-app navigation between the designer screens, without reloading the page.
   const goTo = useCallback((nextScreen) => {
@@ -143,7 +164,7 @@ export function ReviewProvider({ children }) {
   }, [showToast]);
 
   const value = useMemo(() => ({
-    theme, setTheme, device, setDevice, tokenOverride, setTokenOverride,
+    theme, setTheme, toolTheme, setToolTheme, device, setDevice, tokenOverride, setTokenOverride,
     persona, setPersona, screen, goTo,
     savedOffers, toggleSaved, activatedOffers, activateOffer,
     panel, openPanel: (tab = 'review') => { setChatOpen(false); setPanel(tab); }, closePanel: () => setPanel(null),
@@ -154,7 +175,7 @@ export function ReviewProvider({ children }) {
     openReport: (id, extra = {}) => { setPanel(null); setChatOpen(false); setView({ type: 'report', id, ...extra }); },
     closeView: () => setView(null),
     toast, showToast, copyLink,
-  }), [theme, device, tokenOverride, persona, setPersona, screen, goTo, savedOffers, toggleSaved, activatedOffers, activateOffer, panel, chatOpen, view, toast, showToast, copyLink]);
+  }), [theme, toolTheme, setToolTheme, device, tokenOverride, persona, setPersona, screen, goTo, savedOffers, toggleSaved, activatedOffers, activateOffer, panel, chatOpen, view, toast, showToast, copyLink]);
 
   return <ReviewContext.Provider value={value}>{children}</ReviewContext.Provider>;
 }

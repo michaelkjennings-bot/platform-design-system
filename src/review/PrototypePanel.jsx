@@ -43,7 +43,9 @@ function parseTokenChange(input) {
 }
 
 export function SettingsForm() {
-  const { theme, setTheme, device, setDevice, tokenOverride, setTokenOverride } = useReview();
+  const { theme, setTheme, toolTheme, setToolTheme, persona, device, setDevice, tokenOverride, setTokenOverride } = useReview();
+  // The switch always changes the screen you're looking at.
+  const isLead = persona === 'lead';
   const [draft, setDraft] = useState(tokenOverride ? `${tokenOverride.name} → ${tokenOverride.value}` : 'role/primary → #5274FF');
   const [error, setError] = useState('');
 
@@ -59,10 +61,13 @@ export function SettingsForm() {
     <div className="rv-stack">
       <section className="rv-section" aria-labelledby="set-appearance">
         <h3 id="set-appearance" className="type-body-md-bold">Appearance</h3>
-        <Switch label="Dark mode" checked={theme === 'dark'} onChange={(on) => setTheme(on ? 'dark' : 'light')} />
+        {isLead
+          ? <Switch label="Show Spatial Studio in dark mode" checked={toolTheme === 'dark'} onChange={(on) => setToolTheme(on ? 'dark' : 'light')} />
+          : <Switch label="Show the prototype in dark mode" checked={theme === 'dark'} onChange={(on) => setTheme(on ? 'dark' : 'light')} />}
       </section>
 
-      <section className="rv-section" aria-labelledby="set-size">
+      {/* The lead view is desktop only. */}
+      {!isLead && <section className="rv-section" aria-labelledby="set-size">
         <h3 id="set-size" className="type-body-md-bold">Preview size</h3>
         <div className="rv-segmented" role="group" aria-labelledby="set-size">
           <Button variant={device === 'mobile' ? 'solid' : 'outline'} startIcon={<Smartphone />} aria-pressed={device === 'mobile'} onClick={() => setDevice('mobile')}>
@@ -72,9 +77,10 @@ export function SettingsForm() {
             Desktop
           </Button>
         </div>
-      </section>
+      </section>}
 
-      <form className="rv-section" aria-labelledby="set-token" onSubmit={preview}>
+      {/* Token previews only affect the prototype, so the lead view doesn't offer them. */}
+      {!isLead && <form className="rv-section" aria-labelledby="set-token" onSubmit={preview}>
         <h3 id="set-token" className="type-body-md-bold">Try a token change</h3>
         <TextField
           label="Token and new value"
@@ -97,7 +103,7 @@ export function SettingsForm() {
             Previewing {tokenOverride.name} = {tokenOverride.value}
           </p>
         )}
-      </form>
+      </form>}
     </div>
   );
 }
@@ -129,7 +135,7 @@ export default function PrototypePanel() {
   const panelId = 'proto-panel-body';
 
   return (
-    <Overlay kind={device === 'desktop' ? 'drawer' : 'sheet'} labelledBy="proto-panel-title" onClose={closePanel}>
+    <Overlay kind={device !== 'desktop' ? 'sheet' : persona === 'lead' ? 'drawer' : 'dock'} labelledBy="proto-panel-title" onClose={closePanel}>
       <LayerHeader
         id="proto-panel-title"
         title="Prototype"

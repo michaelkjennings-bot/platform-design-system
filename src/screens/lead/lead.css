@@ -6,7 +6,10 @@
   --lead-series-speed: #0e8c99;
   --lead-series-quality: #304499;
   --lead-area-opacity: 0.16;
-  --lead-card-border: var(--pds-border-interactive);
+  /* Light mode: large cards lift off the page with a soft shadow, small cards get a hairline. */
+  --lead-card-border: color-mix(in srgb, var(--pds-text-primary) 7%, transparent);
+  --lead-inner-border: color-mix(in srgb, var(--pds-text-primary) 11%, transparent);
+  --lead-card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -6px rgb(16 24 40 / 0.08);
   --lead-page-max: 1344px;
   min-height: 100%;
   background: var(--pds-bg-tertiary);
@@ -14,6 +17,10 @@
 }
 
 [data-theme='dark'] .lead {
+  color-scheme: dark;
+  --lead-card-border: var(--pds-border-decorative);
+  --lead-inner-border: var(--pds-border-decorative);
+  --lead-card-shadow: none;
   --lead-series-adoption: #8b9cff;
   --lead-series-speed: #4fc8d4;
   --lead-series-quality: #d0d6ff;
@@ -186,14 +193,18 @@
   pointer-events: none;
 }
 
-/* Cards: Mike's KPI style (white, interactive-grey border, small radius). */
+/* Cards: every top-level card shares container/radius (16). Boxes inside a card share container/radius-inner (12). */
 .lead .lead-card,
 .lead .lead-kpi {
   border: var(--pds-border-width-default) solid var(--lead-card-border);
-  border-radius: var(--pds-radius-sm);
+  border-radius: var(--pds-container-radius);
   background: var(--pds-container-bg);
 }
-.lead .lead-section { border-radius: var(--pds-radius-lg); }
+.lead .lead-kpi { border-color: var(--lead-inner-border); border-radius: var(--pds-container-radius-inner); }
+.lead .lead-section { border-color: var(--lead-card-border); }
+.lead .lead-section,
+.lead .lead-card,
+.lead .lead-col > .lead-grid > .lead-kpi { box-shadow: var(--lead-card-shadow); }
 .lead-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--pds-space-md); }
 
 /* Team progress: title with the designer filter beside it (label is visually hidden). */
@@ -238,7 +249,7 @@
 .lead-needs__row:hover .type-body-md-bold { text-decoration: underline; }
 .lead-needs__row > svg { width: var(--pds-icon-size-md); height: var(--pds-icon-size-md); flex-shrink: 0; }
 .lead-needs__text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.lead-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--pds-radius-full); background: var(--pds-role-primary); display: inline-block; }
+.lead-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: var(--pds-radius-full); background: var(--pds-signal-active); display: inline-block; }
 .lead-dot--read { background: none; }
 
 /* ---------- Charts ---------- */
@@ -271,7 +282,7 @@
 .lead-series--quality { --series: var(--lead-series-quality); }
 
 .lead-progress { position: relative; height: 8px; border-radius: var(--pds-radius-full); background: var(--pds-role-neutral-container); overflow: hidden; }
-.lead-progress span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--pds-role-primary); }
+.lead-progress span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--pds-signal-active); }
 
 /* ---------- Review queue ---------- */
 .lead-view-toggle { display: flex; align-items: center; gap: var(--pds-space-sm); }
@@ -310,8 +321,8 @@
 .lead-table th {
   height: 56px;
   padding: 0 var(--pds-space-md);
-  background: var(--pds-bg-inverse);
-  color: var(--pds-text-inverse);
+  background: var(--pds-bar-bg);
+  color: var(--pds-bar-text);
   font-weight: var(--pds-font-weight-bold);
   text-align: left;
   white-space: nowrap;
@@ -370,7 +381,7 @@
   height: 2px;
   background: var(--pds-border-decorative);
 }
-.lead-tracker__step--done:not(:last-child)::after { background: var(--pds-role-primary); }
+.lead-tracker__step--done:not(:last-child)::after { border-radius: var(--pds-radius-full); background: var(--pds-signal-active); box-shadow: 0 0 14px 3px var(--studio-glow, transparent); }
 .lead-tracker__badge {
   display: grid;
   place-items: center;
@@ -397,7 +408,7 @@
   justify-content: center;
   gap: var(--pds-space-sm);
   min-height: 140px;
-  border-radius: var(--pds-radius-sm);
+  border-radius: var(--pds-container-radius-inner);
   background: var(--pds-bg-tertiary);
   text-align: center;
 }
@@ -424,10 +435,200 @@
 .lead-approval > .pds-tag { justify-self: start; }
 .lead-approvals--compact .lead-approval { grid-template-columns: auto 160px minmax(0, 1fr) auto; padding: var(--pds-space-sm) 0; }
 
-.lead-decision-box { display: flex; flex-direction: column; gap: var(--pds-space-md); padding: var(--pds-space-md); border-radius: var(--pds-radius-sm); background: var(--pds-bg-tertiary); }
+.lead-decision-box { display: flex; flex-direction: column; gap: var(--pds-space-md); padding: var(--pds-space-md); border-radius: var(--pds-container-radius-inner); background: var(--pds-bg-tertiary); }
 .lead-decision { display: flex; flex-direction: column; gap: var(--pds-space-md); }
 .lead-decision__field { max-width: none; }
 .lead-decision__actions { display: flex; flex-wrap: wrap; gap: var(--pds-space-sm); }
 .lead-decided { display: flex; align-items: center; gap: var(--pds-space-md); }
 .lead-next { display: flex; align-items: center; justify-content: space-between; gap: var(--pds-space-md); padding-top: var(--pds-space-md); border-top: var(--pds-border-width-default) solid var(--pds-border-decorative); }
 .lead-next:focus, .lead-title:focus { outline: none; }
+
+/* ---------- Motion study (?magic), see LivingChart.jsx ---------- */
+.living { --living-slide: 340ms cubic-bezier(0.65, 0, 0.35, 1); --living-lap: 5s; }
+.living .lead-chart__area svg { width: auto; }
+.living__lines { position: relative; }
+.living__stop { stop-color: var(--series); }
+
+/* Before and after are clipped to opposite edges, so the gradient always wipes the way you moved. */
+.living__wash { position: absolute; inset: 0; clip-path: inset(0); transition: clip-path var(--living-slide); }
+.living__wash--before { clip-path: inset(0 100% 0 0); }
+.living__wash--after { clip-path: inset(0 0 0 100%); }
+
+.living__series, .living__dot, .living__key { transition: opacity var(--living-slide); }
+.living__series--quiet { opacity: 0.22; }
+.living__dot--quiet { opacity: 0.3; }
+.living__key--quiet { opacity: 0.62; }
+
+.living__light {
+  fill: none;
+  stroke: var(--pds-text-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 5;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px var(--series));
+  animation: living-run var(--living-lap) linear infinite;
+  animation-delay: calc(var(--turn) * 0.45s);
+}
+.living__dot { animation: living-arrive var(--living-lap) linear infinite; animation-delay: calc(var(--turn) * 0.45s); }
+.living__series--quiet .living__light, .living__dot--quiet { animation: none; }
+
+/* The light takes 60% of a lap, then the chart is still, so there is quiet time to read it. */
+@keyframes living-run {
+  0% { stroke-dashoffset: 5; opacity: 0; }
+  6% { opacity: 0.9; }
+  54% { opacity: 0.9; }
+  60%, 100% { stroke-dashoffset: -96; opacity: 0; }
+}
+@keyframes living-arrive {
+  0%, 57% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--series) 60%, transparent); }
+  78%, 100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.living-cards { position: relative; }
+.living__frame {
+  --reach: 6px;
+  position: absolute;
+  top: calc(var(--reach) * -1);
+  bottom: calc(var(--reach) * -1);
+  left: calc(var(--reach) * -1);
+  width: calc((100% - 2 * var(--pds-space-md)) / 3 + 2 * var(--reach));
+  transform: translateX(calc(var(--at) * (100% - 2 * var(--reach) + var(--pds-space-md))));
+  transition: transform 340ms cubic-bezier(0.65, 0, 0.35, 1), opacity 200ms ease;
+  pointer-events: none;
+}
+.living__frame--off { opacity: 0; }
+.living__frame i { position: absolute; width: 10px; height: 10px; border: 0 solid var(--pds-text-primary); }
+.living__frame i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; border-top-left-radius: 5px; }
+.living__frame i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; border-top-right-radius: 5px; }
+.living__frame i:nth-child(3) { bottom: 0; right: 0; border-width: 0 1px 1px 0; border-bottom-right-radius: 5px; }
+.living__frame i:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 1px 1px; border-bottom-left-radius: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .living__wash, .living__series, .living__dot, .living__key, .living__frame { transition: none; }
+  .living__light, .living__dot { animation: none; }
+}
+
+/* ---------- Approval moment, see ApprovalMoment.jsx ---------- */
+.lead-progress span { transition: width 500ms cubic-bezier(0.65, 0, 0.35, 1); }
+.lead-decided { animation: lead-settle 260ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+@keyframes lead-settle { from { opacity: 0; transform: translateY(6px); } }
+
+.moment-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: var(--pds-space-lg);
+  background: rgb(0 0 0 / 0.45);
+  animation: moment-appear 300ms ease-out backwards;
+  transition: opacity 400ms ease-in;
+}
+.moment-layer--leaving { opacity: 0; }
+
+.moment {
+  --move: cubic-bezier(0.65, 0, 0.35, 1);
+  --settle: cubic-bezier(0.2, 0, 0, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pds-space-lg);
+  width: min(640px, 100%);
+  padding: calc(var(--pds-space-lg) * 1.5);
+  border: var(--pds-border-width-default) solid var(--studio-card-border, transparent);
+  border-radius: var(--pds-container-radius);
+  background: var(--studio-card, var(--pds-bg-primary));
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.28);
+  animation: moment-open 300ms var(--settle) backwards;
+}
+.moment__stage { display: grid; grid-template-columns: auto minmax(32px, 1fr) auto minmax(32px, 1fr) auto; align-items: center; padding: var(--pds-space-sm) 0; }
+.moment__leads { display: grid; height: 152px; align-items: center; }
+.moment__lead { display: inline-flex; }
+
+.moment__lines { position: relative; height: 152px; margin: 0 var(--pds-space-sm); }
+.moment__lines svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.moment__line { stroke: var(--pds-border-interactive); stroke-width: 1; opacity: 0.6; }
+.moment__light {
+  stroke: var(--pds-signal-active);
+  stroke-width: 2;
+  opacity: 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 80%, transparent) no-repeat 0 0 / 40% 100%;
+  mask: linear-gradient(90deg, transparent, #000 80%, transparent) no-repeat 0 0 / 40% 100%;
+}
+
+/* Where the lines meet. The part forms here, then leaves an unbroken line behind. */
+.moment__meet { width: 0; height: 0; }
+.moment__lines--in { margin-right: 0; }
+.moment__lines--out { margin-left: 0; }
+
+.moment__system { display: grid; grid-template-columns: repeat(4, 40px); gap: var(--pds-space-sm); }
+.moment__tile, .moment__slot { position: relative; width: 40px; height: 40px; border-radius: var(--pds-radius-md); }
+.moment__tile { border: 1px solid var(--studio-card-inner-border, var(--pds-border-decorative)); background: var(--studio-card-inner, var(--pds-bg-tertiary)); }
+.moment__slot { z-index: 1; }
+.moment__slot::before { content: ''; position: absolute; inset: 0; border: 1px dashed var(--pds-border-interactive); border-radius: inherit; }
+.moment__part { position: absolute; inset: 0; border-radius: inherit; background: var(--pds-signal-active); }
+
+.moment__words { display: flex; flex-direction: column; gap: var(--pds-space-xs); text-align: center; }
+
+/* 0.3s the lines light up, 0.9s they meet, 1.5s the part leaves, 2.3s it lands and the system answers. */
+.moment__lead--you { animation: moment-pop 360ms var(--settle) 150ms backwards; }
+.moment__light { animation: moment-light 800ms var(--move) both; }
+.moment__lines--in .moment__light { animation-delay: 300ms; }
+.moment__lines--out .moment__light { animation-delay: 1500ms; }
+.moment__lines--out .moment__line { animation: moment-wipe 800ms var(--move) 1500ms backwards; }
+.moment__part { animation: moment-appear 360ms var(--settle) 900ms backwards, moment-travel 800ms var(--move) 1500ms backwards, moment-land 700ms ease-out 2300ms; }
+.moment__tile { animation: moment-answer 700ms ease-out calc(2300ms + var(--far) * 90ms); }
+
+@keyframes moment-open { from { opacity: 0; transform: translateY(12px); } }
+@keyframes moment-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes moment-light { 0% { opacity: 1; mask-position: -70% 0; -webkit-mask-position: -70% 0; } 99% { opacity: 1; } 100% { opacity: 0; mask-position: 170% 0; -webkit-mask-position: 170% 0; } }
+@keyframes moment-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes moment-appear { from { opacity: 0; } }
+@keyframes moment-travel { from { transform: translate(var(--from-x, 0), var(--from-y, 0)); } }
+@keyframes moment-land { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pds-signal-active) 55%, transparent); } to { box-shadow: 0 0 0 16px transparent; } }
+@keyframes moment-answer { 30% { border-color: var(--pds-signal-active); background: color-mix(in srgb, var(--pds-signal-active) 18%, transparent); } }
+
+/* Everyone approved: the light stops moving and settles into a soft glow. Dark only: on white it reads as a shadow. */
+.lead-progress { transition: box-shadow 700ms ease-out 400ms; }
+[data-theme='dark'] .lead-progress--full { box-shadow: 0 0 16px 3px var(--studio-glow, transparent); }
+
+/* The approvals bar: light flows along the fill and swells where it stops. */
+.lead-progress--live span { overflow: hidden; }
+.lead-progress--live span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75) 80%, transparent) no-repeat -80% 0 / 45% 100%;
+  animation: progress-run 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.lead-progress--live span::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 24px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.8));
+  opacity: 0;
+  animation: progress-swell 2.4s ease-out infinite;
+}
+@keyframes progress-run { 0% { background-position: -80% 0; } 65%, 100% { background-position: 180% 0; } }
+@keyframes progress-swell { 0%, 42% { opacity: 0; } 56% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Progress steps: a light runs ahead of the current step, and an approval fills the line as it moves on. */
+.lead-tracker--moving .lead-tracker__step--current:not(:last-child)::after {
+  background: linear-gradient(90deg, transparent, var(--pds-signal-active) 85%, transparent) no-repeat -60% 0 / 35% 100%, var(--pds-border-decorative);
+  animation: tracker-run 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.lead-tracker--advance .lead-tracker__step--done:nth-child(2)::after {
+  background: linear-gradient(var(--pds-signal-active), var(--pds-signal-active)) no-repeat 0 0 / 100% 100%, var(--pds-border-decorative);
+  animation: tracker-fill 700ms cubic-bezier(0.65, 0, 0.35, 1) 200ms backwards;
+}
+.lead-tracker--advance .lead-tracker__step--current .lead-tracker__badge { animation: tracker-arrive 360ms cubic-bezier(0.2, 0, 0, 1) 800ms backwards; }
+@keyframes tracker-fill { from { background-size: 0 100%, auto; box-shadow: 0 0 0 0 transparent; } }
+@keyframes tracker-arrive { from { border-color: var(--pds-border-decorative); background: transparent; color: var(--pds-text-tertiary); transform: scale(0.9); } }
+@keyframes tracker-run { 0% { background-position: -60% 0, 0 0; } 70%, 100% { background-position: 160% 0, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-decided, .moment-layer, .moment, .moment *, .lead-progress *::before, .lead-progress *::after, .lead-tracker *, .lead-tracker *::after { animation: none !important; }
+  .lead-progress, .lead-progress span { transition: none; }
+}

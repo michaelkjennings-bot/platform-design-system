@@ -323,6 +323,162 @@
           "values": {
             "Value": "#dfe2fb"
           }
+        },
+        "color/ink/0": {
+          "type": "color",
+          "values": {
+            "Value": "#000000"
+          }
+        },
+        "color/ink/5": {
+          "type": "color",
+          "values": {
+            "Value": "#0a0b0d"
+          }
+        },
+        "color/ink/10": {
+          "type": "color",
+          "values": {
+            "Value": "#121417"
+          }
+        },
+        "color/ink/15": {
+          "type": "color",
+          "values": {
+            "Value": "#1c1e22"
+          }
+        },
+        "color/ink/20": {
+          "type": "color",
+          "values": {
+            "Value": "#26292e"
+          }
+        },
+        "color/ink/50": {
+          "type": "color",
+          "values": {
+            "Value": "#6f757d"
+          }
+        },
+        "color/ink/70": {
+          "type": "color",
+          "values": {
+            "Value": "#a0a5ac"
+          }
+        },
+        "color/ink/95": {
+          "type": "color",
+          "values": {
+            "Value": "#f2f3f4"
+          }
+        },
+        "color/signal/60": {
+          "type": "color",
+          "values": {
+            "Value": "#4ba3ff"
+          }
+        },
+        "color/mint/15": {
+          "type": "color",
+          "values": {
+            "Value": "#11291f"
+          }
+        },
+        "color/mint/35": {
+          "type": "color",
+          "values": {
+            "Value": "#17643c"
+          }
+        },
+        "color/mint/80": {
+          "type": "color",
+          "values": {
+            "Value": "#86e0b3"
+          }
+        },
+        "color/mint/95": {
+          "type": "color",
+          "values": {
+            "Value": "#e3f5ea"
+          }
+        },
+        "color/rose/15": {
+          "type": "color",
+          "values": {
+            "Value": "#321a1e"
+          }
+        },
+        "color/rose/35": {
+          "type": "color",
+          "values": {
+            "Value": "#a12633"
+          }
+        },
+        "color/rose/80": {
+          "type": "color",
+          "values": {
+            "Value": "#ffa3a8"
+          }
+        },
+        "color/rose/95": {
+          "type": "color",
+          "values": {
+            "Value": "#fde8ea"
+          }
+        },
+        "color/violet/15": {
+          "type": "color",
+          "values": {
+            "Value": "#261d3a"
+          }
+        },
+        "color/violet/35": {
+          "type": "color",
+          "values": {
+            "Value": "#5b36a8"
+          }
+        },
+        "color/violet/80": {
+          "type": "color",
+          "values": {
+            "Value": "#c8aeff"
+          }
+        },
+        "color/violet/95": {
+          "type": "color",
+          "values": {
+            "Value": "#efe8fd"
+          }
+        },
+        "color/sky/15": {
+          "type": "color",
+          "values": {
+            "Value": "#14263a"
+          }
+        },
+        "color/sky/35": {
+          "type": "color",
+          "values": {
+            "Value": "#1b558c"
+          }
+        },
+        "color/sky/80": {
+          "type": "color",
+          "values": {
+            "Value": "#8fc7ff"
+          }
+        },
+        "color/sky/95": {
+          "type": "color",
+          "values": {
+            "Value": "#e2effc"
+          }
+        },
+        "color/signal/50": {
+          "type": "color",
+          "values": {
+            "Value": "#2b7de9"
+          }
         }
       }
     },
@@ -358,7 +514,7 @@
           "type": "color",
           "values": {
             "Light": "{color/white}",
-            "Dark": "{color/blue/20}"
+            "Dark": "{color/ink/5}"
           },
           "scopes": [
             "FRAME_FILL",
@@ -369,7 +525,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/98}",
-            "Dark": "{color/gray/25}"
+            "Dark": "{color/ink/0}"
           },
           "scopes": [
             "FRAME_FILL",
@@ -380,7 +536,7 @@
           "type": "color",
           "values": {
             "Light": "{color/blue/20}",
-            "Dark": "{color/white}"
+            "Dark": "{color/ink/95}"
           },
           "scopes": [
             "FRAME_FILL",
@@ -391,7 +547,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/10}",
-            "Dark": "{color/white}"
+            "Dark": "{color/ink/95}"
           },
           "scopes": [
             "TEXT_FILL"
@@ -401,7 +557,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/40}",
-            "Dark": "{color/blue/80}"
+            "Dark": "{color/ink/70}"
           },
           "scopes": [
             "TEXT_FILL"
@@ -411,7 +567,7 @@
           "type": "color",
           "values": {
             "Light": "{color/white}",
-            "Dark": "{color/gray/10}"
+            "Dark": "{color/ink/0}"
           },
           "scopes": [
             "TEXT_FILL"
@@ -421,7 +577,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/10}",
-            "Dark": "{color/white}"
+            "Dark": "{color/ink/95}"
           },
           "scopes": [
             "SHAPE_FILL",
@@ -432,7 +588,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/40}",
-            "Dark": "{color/blue/80}"
+            "Dark": "{color/ink/70}"
           },
           "scopes": [
             "SHAPE_FILL",
@@ -443,7 +599,7 @@
           "type": "color",
           "values": {
             "Light": "{color/white}",
-            "Dark": "{color/blue/10}"
+            "Dark": "{color/ink/0}"
           },
           "scopes": [
             "SHAPE_FILL",
@@ -454,7 +610,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/80}",
-            "Dark": "{color/blue/35}"
+            "Dark": "{color/ink/20}"
           },
           "scopes": [
             "STROKE_COLOR"
@@ -464,7 +620,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/50}",
-            "Dark": "{color/blue/50}"
+            "Dark": "{color/ink/50}"
           },
           "scopes": [
             "STROKE_COLOR"
@@ -474,7 +630,7 @@
           "type": "color",
           "values": {
             "Light": "{color/teal/40}",
-            "Dark": "{color/teal/80}"
+            "Dark": "{color/white}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -485,7 +641,7 @@
           "type": "color",
           "values": {
             "Light": "{color/white}",
-            "Dark": "{color/teal/20}"
+            "Dark": "{color/ink/0}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -496,7 +652,7 @@
           "type": "color",
           "values": {
             "Light": "{color/teal/90}",
-            "Dark": "{color/teal/30}"
+            "Dark": "{color/ink/20}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -507,7 +663,7 @@
           "type": "color",
           "values": {
             "Light": "{color/teal/10}",
-            "Dark": "{color/teal/90}"
+            "Dark": "{color/ink/95}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -562,7 +718,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/90}",
-            "Dark": "{color/gray/30}"
+            "Dark": "{color/ink/20}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -573,7 +729,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/10}",
-            "Dark": "{color/gray/90}"
+            "Dark": "{color/ink/95}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -804,7 +960,7 @@
           "type": "color",
           "values": {
             "Light": "{role/primary}",
-            "Dark": "{role/primary}"
+            "Dark": "{color/signal/60}"
           },
           "scopes": [
             "STROKE_COLOR",
@@ -815,7 +971,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/80}",
-            "Dark": "{color/gray/35}"
+            "Dark": "{color/ink/15}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -826,7 +982,7 @@
           "type": "color",
           "values": {
             "Light": "{color/gray/35}",
-            "Dark": "{color/gray/80}"
+            "Dark": "{color/ink/50}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -837,7 +993,7 @@
           "type": "color",
           "values": {
             "Light": "#9bd5cd66",
-            "Dark": "#07736b66"
+            "Dark": "#ffffff14"
           },
           "scopes": [
             "ALL_FILLS"
@@ -847,7 +1003,7 @@
           "type": "color",
           "values": {
             "Light": "#9bd5cda3",
-            "Dark": "#07736ba3"
+            "Dark": "#ffffff29"
           },
           "scopes": [
             "ALL_FILLS"
@@ -857,7 +1013,7 @@
           "type": "color",
           "values": {
             "Light": "{color/teal/30}",
-            "Dark": "{color/teal/85}"
+            "Dark": "{color/gray/90}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -868,7 +1024,7 @@
           "type": "color",
           "values": {
             "Light": "{color/teal/20}",
-            "Dark": "{color/teal/95}"
+            "Dark": "{color/gray/80}"
           },
           "scopes": [
             "ALL_FILLS",
@@ -953,7 +1109,7 @@
           "type": "color",
           "values": {
             "Light": "#3b3b3b40",
-            "Dark": "#c5c5c540"
+            "Dark": "#000000a3"
           },
           "scopes": [
             "EFFECT_COLOR"
@@ -972,6 +1128,102 @@
             "Light": "{color/white}",
             "Dark": "{color/white}"
           }
+        },
+        "action/secondary-bg": {
+          "type": "color",
+          "values": {
+            "Light": "{utility/transparent}",
+            "Dark": "{color/ink/15}"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "action/secondary-border": {
+          "type": "color",
+          "values": {
+            "Light": "{role/primary}",
+            "Dark": "{color/ink/15}"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        },
+        "action/secondary-hover": {
+          "type": "color",
+          "values": {
+            "Light": "{state/primary-hover}",
+            "Dark": "{color/ink/20}"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "bar/bg": {
+          "type": "color",
+          "values": {
+            "Light": "{bg/inverse}",
+            "Dark": "{color/ink/5}"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "bar/text": {
+          "type": "color",
+          "values": {
+            "Light": "{text/inverse}",
+            "Dark": "{color/ink/95}"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        },
+        "state/surface-hover": {
+          "type": "color",
+          "values": {
+            "Light": "#ffffffcc",
+            "Dark": "#ffffff14"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        },
+        "signal/active": {
+          "type": "color",
+          "values": {
+            "Light": "{role/primary}",
+            "Dark": "{color/signal/60}"
+          },
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        },
+        "bar/indicator": {
+          "type": "color",
+          "values": {
+            "Light": "{brand/accent}",
+            "Dark": "{color/white}"
+          },
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        },
+        "signal/on": {
+          "type": "color",
+          "values": {
+            "Light": "{role/primary}",
+            "Dark": "{color/signal/50}"
+          },
+          "scopes": [
+            "ALL_FILLS"
+          ]
         }
       }
     },
@@ -1293,7 +1545,7 @@
         "field/radius": {
           "type": "number",
           "values": {
-            "Value": "{radius/sm}"
+            "Value": "{radius/md}"
           },
           "scopes": [
             "CORNER_RADIUS"
@@ -1633,6 +1885,15 @@
           "values": {
             "Value": 40
           }
+        },
+        "container/radius-inner": {
+          "type": "number",
+          "values": {
+            "Value": 12
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
         }
       }
     },
@@ -1647,7 +1908,7 @@
         "tabs/bg": {
           "type": "color",
           "values": {
-            "Bold": "{bg/inverse}",
+            "Bold": "{bar/bg}",
             "Neutral": "{bg/tertiary}",
             "Subtle": "{utility/transparent}"
           },
@@ -1660,7 +1921,7 @@
           "type": "color",
           "values": {
             "Bold": "#ffffff26",
-            "Neutral": "#ffffffcc",
+            "Neutral": "{state/surface-hover}",
             "Subtle": "{utility/transparent}"
           },
           "scopes": [
@@ -1670,7 +1931,7 @@
         "tabs/label": {
           "type": "color",
           "values": {
-            "Bold": "{text/inverse}",
+            "Bold": "{bar/text}",
             "Neutral": "{text/primary}",
             "Subtle": "{text/primary}"
           },
@@ -1681,7 +1942,7 @@
         "tabs/indicator": {
           "type": "color",
           "values": {
-            "Bold": "{brand/accent}",
+            "Bold": "{bar/indicator}",
             "Neutral": "{role/primary}",
             "Subtle": "{role/primary}"
           },
@@ -1693,7 +1954,7 @@
         "tabs/icon": {
           "type": "color",
           "values": {
-            "Bold": "{icon/inverse}",
+            "Bold": "{bar/text}",
             "Neutral": "{text/primary}",
             "Subtle": "{icon/primary}"
           },
@@ -1706,7 +1967,7 @@
           "type": "color",
           "values": {
             "Bold": "#ffffff26",
-            "Neutral": "#ffffffcc",
+            "Neutral": "{state/surface-hover}",
             "Subtle": "{state/primary-hover}"
           },
           "scopes": [

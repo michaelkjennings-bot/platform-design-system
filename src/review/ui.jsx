@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { Info, X } from 'lucide-react';
 import { IconButton, Tag } from '../components';
+import { useReview } from './ReviewContext.jsx';
 
 /*
  * Review-mode building blocks. PDS doesn't have these in code yet
@@ -8,9 +9,14 @@ import { IconButton, Tag } from '../components';
  * as prototype tooling, built from PDS tokens. Each is a candidate for the system.
  */
 
-/** A modal layer inside the prototype frame. kind: 'sheet' | 'drawer' | 'page'. */
+/**
+ * A layer inside the prototype frame. kind: 'sheet' | 'drawer' | 'dock' | 'page'.
+ * 'dock' sits beside the prototype and leaves it usable; the others are modal.
+ */
 export function Overlay({ kind = 'sheet', label, labelledBy, onClose, className = '', children }) {
   const panelRef = useRef(null);
+  const { toolTheme } = useReview();
+  const docked = kind === 'dock';
 
   useEffect(() => {
     const previous = document.activeElement;
@@ -24,13 +30,13 @@ export function Overlay({ kind = 'sheet', label, labelledBy, onClose, className 
   }, [onClose]);
 
   return (
-    <div className={`rv-overlay rv-overlay--${kind}`}>
-      {kind !== 'page' && <div className="rv-scrim" onClick={onClose} aria-hidden="true" />}
+    <div className={`rv-overlay rv-overlay--${kind}`} data-studio="" data-theme={toolTheme}>
+      {kind !== 'page' && !docked && <div className="rv-scrim" onClick={onClose} aria-hidden="true" />}
       <div
         ref={panelRef}
         className={`rv-panel rv-panel--${kind} ${className}`.trim()}
         role="dialog"
-        aria-modal="true"
+        aria-modal={docked ? undefined : 'true'}
         aria-label={label}
         aria-labelledby={labelledBy}
         tabIndex={-1}

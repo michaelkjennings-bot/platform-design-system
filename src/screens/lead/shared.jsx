@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, CircleCheck } from 'lucide-react';
 import { Avatar, Button, Tag, TextField } from '../../components';
 import { OPEN_STATUSES, STATUS } from './data.js';
 import { Progress } from './charts.jsx';
+import ApprovalMoment from './ApprovalMoment.jsx';
 
 export const StatusTag = ({ status }) => <Tag variant={STATUS[status].variant}>{STATUS[status].label}</Tag>;
 
@@ -27,6 +28,11 @@ export function NextUp({ proposal, proposals, onNext, onQueue }) {
   const show = justDecided(proposal);
   // The button you clicked is gone, so move focus here instead of losing it.
   useEffect(() => { if (show) ref.current?.focus({ preventScroll: true }); }, [show]);
+  // The last approval plays its moment, once, right after the click. Coming back later doesn't.
+  const [celebrate, setCelebrate] = useState(false);
+  const { decidedAt, status } = proposal;
+  useEffect(() => { if (show && status === 'approved' && Date.now() - decidedAt < 1500) setCelebrate(true); }, [show, status, decidedAt]);
+  const closeMoment = useCallback(() => setCelebrate(false), []);
   if (!show) return null;
   const left = needsYou(proposals, proposal.id);
   const next = left[0];
@@ -41,6 +47,7 @@ export function NextUp({ proposal, proposals, onNext, onQueue }) {
       {next
         ? <Button variant="solid" endIcon={<ArrowRight />} aria-label={`Next: ${next.title}`} onClick={() => onNext(next.id)}>Next</Button>
         : onQueue && <Button variant="outline" onClick={onQueue}>Back to review queue</Button>}
+      {celebrate && <ApprovalMoment proposal={proposal} onClose={closeMoment} />}
     </div>
   );
 }
@@ -93,7 +100,7 @@ export function ApprovalsHead({ proposal, as: H = 'h2' }) {
     <div className="lead-approvals__head">
       <H className="lead-h2">Approvals</H>
       <div className="lead-approvals__meter">
-        <Progress value={done} max={total} label={`${done} of ${total} approved`} />
+        <Progress value={done} max={total} label={`${done} of ${total} approved`} live={done < total && OPEN_STATUSES.includes(proposal.status)} />
         <span className="type-body-sm lead-muted">{done} of {total} approved</span>
       </div>
     </div>
